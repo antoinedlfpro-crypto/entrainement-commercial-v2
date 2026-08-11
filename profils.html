@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A6B52'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<title>Profils d'entraînement · Compréhension des besoins</title>
+<style>
+:root{
+  --ground:#F6F4EF; --surface:#FFFFFF; --surface-2:#EFEDE6;
+  --ink:#0E2A33; --ink-2:#3D4F58; --ink-3:#6E7F88;
+  --line:#DFDBD1; --line-2:#C9C4B7;
+  --violet:#6D28D9; --violet-soft:#F1EAFE;
+  --green:#0A6B52; --green-soft:#E4F3EC;
+  --rouge:#A32020; --rouge-soft:#FAE9E7;
+  --or:#8A6D1F; --or-soft:#F7F0DC;
+  --shadow:0 1px 2px rgba(14,42,51,.06), 0 8px 24px -12px rgba(14,42,51,.18);
+  --display:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0C1A20; --surface:#12242C; --surface-2:#0F1E25;
+    --ink:#EDF1F0; --ink-2:#B4C3C6; --ink-3:#8397A0;
+    --line:#223A44; --line-2:#2E4A56;
+    --violet:#B79CF7; --violet-soft:#241A3D;
+    --green:#4FC49C; --green-soft:#0E2E27;
+    --rouge:#EE8478; --rouge-soft:#341A19;
+    --or:#D9BC6A; --or-soft:#2E2712;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+header{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.brand{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:700}
+h1{font-family:var(--display);font-size:clamp(26px,4.2vw,36px);line-height:1.1;margin:6px 0 6px;letter-spacing:-.015em}
+.sub{color:var(--ink-2);font-size:14.5px;max-width:70ch;margin:0}
+.howto{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--green);
+  border-radius:0 4px 4px 0;padding:18px 22px;margin:0 0 14px;box-shadow:var(--shadow)}
+.howto h2{font-family:var(--display);font-size:19px;margin:0 0 8px}
+.howto ol{margin:0 0 0 18px;padding:0;font-size:14.5px;color:var(--ink-2)}
+.howto li{margin-bottom:6px}
+.bareme{background:var(--or-soft);border:1px solid var(--line);border-radius:4px;padding:16px 22px;margin:0 0 26px;font-size:14px}
+.bareme b{color:var(--or)}
+.bareme table{border-collapse:collapse;width:100%;margin-top:8px}
+.bareme td{padding:4px 8px 4px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.bareme td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+  box-shadow:var(--shadow);padding:24px clamp(18px,4vw,32px) 22px;margin-bottom:22px}
+.eyebrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink-3);margin-bottom:12px}
+.chip{border:1px solid var(--line-2);border-radius:2px;padding:2px 7px}
+.chip.k{color:var(--green);border-color:var(--green)}
+.chip.f{color:var(--violet);border-color:var(--violet)}
+h2.pt{font-family:var(--display);font-size:clamp(19px,2.4vw,23px);line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+.verbatim{font-family:var(--display);font-style:italic;font-size:16.5px;line-height:1.5;
+  border-left:3px solid var(--line-2);padding:2px 0 2px 16px;margin:0 0 14px;color:var(--ink)}
+.blk{margin:0 0 12px}
+.blk .lbl{font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--ink-3);margin-bottom:4px}
+.blk p,.blk ul{margin:0;font-size:14.5px;color:var(--ink-2)}
+.blk ul{padding-left:18px}
+.blk li{margin-bottom:4px}
+details{margin-top:14px;border:1px solid var(--line);border-radius:3px;background:var(--surface-2)}
+summary{cursor:pointer;padding:11px 16px;font-weight:700;font-size:13px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--green)}
+summary:hover{color:var(--ink)}
+.corr{padding:4px 18px 16px;border-top:1px solid var(--line)}
+.corr h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:14px 0 5px}
+.corr p,.corr ul{margin:0;font-size:14.5px;color:var(--ink);line-height:1.55}
+.corr ul{padding-left:18px}
+.corr li{margin-bottom:4px}
+.corr .warn{border-left:3px solid var(--rouge);background:var(--rouge-soft);padding:9px 13px;
+  border-radius:0 3px 3px 0;margin-top:6px;font-size:14px}
+.corr .res{border-left:3px solid var(--or);background:var(--or-soft);padding:9px 13px;
+  border-radius:0 3px 3px 0;margin-top:6px;font-size:14px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);line-height:1.6}
+footer a{color:var(--violet)}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Intelligence Academy · Sales · Jeu de rôle</div>
+  <h1>Quatorze profils pour entraîner la compréhension des besoins</h1>
+  <p class="sub">Des prospects reconstitués à partir des situations réellement rencontrées, décrits par métier et jamais par nom. Chaque fiche donne le verbatim d'ouverture, ce que le prospect lâche spontanément, une réserve d'informations que le formateur ne donne que si la bonne question arrive, et un corrigé masqué.</p>
+</header>
+
+<div class="howto">
+  <h2>Comment animer une session</h2>
+  <ol>
+    <li>Le formateur choisit une fiche sans la montrer, lit le verbatim d'ouverture et joue le prospect. Il improvise à partir du contexte et de la réserve : les informations de la réserve ne sortent que si la question qui les débloque est posée.</li>
+    <li>Le commercial mène l'échange comme un vrai appel : découverte, qualification, cadrage du niveau, financement, prochaine étape datée.</li>
+    <li>À la fin, le commercial annonce sa lecture : le besoin réel, le niveau de personnalisation, le financement, les deux ou trois axes du programme, la dernière session livrable, et le point de confidentialité s'il y en a un.</li>
+    <li>On ouvre le corrigé ensemble et on note sur la grille ci-dessous. Une règle violée pendant l'échange (répartition CPF inventée, certification promise sur OPCO, échelonnement hors cadre, promesse « risque zéro ») annule le point de la ligne concernée, même si le reste est juste.</li>
+  </ol>
+</div>
+
+<div class="bareme">
+  <b>Grille de débrief · sur 10</b>
+  <table>
+    <tr><td>Le besoin réel derrière la demande exprimée est identifié et reformulé</td><td>2 pts</td></tr>
+    <tr><td>Les questions de découverte partent des tâches chronophages et du quotidien réel, pas du catalogue</td><td>2 pts</td></tr>
+    <tr><td>Le niveau de personnalisation retenu est juste, avec la règle du doute appliquée</td><td>2 pts</td></tr>
+    <tr><td>Le financement est correctement qualifié, sans aucune règle violée</td><td>2 pts</td></tr>
+    <tr><td>Les pièges de la fiche sont évités et une prochaine étape datée est posée</td><td>2 pts</td></tr>
+  </table>
+</div>
+
+<!-- ============ PROFIL 01 ============ -->
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Profil 01</span><span class="chip">Directrice financière en transition</span><span class="chip f">Source · configurateur</span></div>
+  <h2 class="pt">L'ex-DAF qui ne sait pas encore où elle atterrira</h2>
+  <p class="verbatim">« Je sors d'un plan social après douze ans dans le même groupe. Je veux me remettre à niveau sur l'IA, mais je ne peux pas vous donner de cas pratiques : mes besoins dépendront du poste que j'aurai. »</p>
+  <div class="blk"><div class="lbl">Ce qu'elle lâche spontanément</div>
+  <ul>
+    <li>Quinze ans d'audit puis direction financière, très à l'aise sur Excel, n'a jamais touché un outil d'IA.</li>
+    <li>Elle est accompagnée par un cabinet d'outplacement et « il y a une enveloppe formation quelque part ».</li>
+    <li>Elle vise « plutôt des cabinets, ou du temps partagé, je verrai ».</li>
+  </ul></div>
+  <div class="blk"><div class="lbl">Ce que le commercial doit produire</div>
+  <p>Reformuler le besoin malgré l'absence de poste, choisir l'angle du programme, qualifier le circuit de financement exact, et cadrer ce qu'on écrira ou pas dans le dossier.</p></div>
+  <details><summary>Corrigé formateur</summary><div class="corr">
+    <h3>Réserve · ne donner que si la question vient</h3>
+    <div class="res">Si on lui demande qui paye et comment : le cabinet d'outplacement est mandaté par l'ancien employeur et peut instruire et régler la formation. Si on lui demande son statut : elle est encore dans son congé de reclassement, terme dans cinq mois. Si on lui demande son solde CPF : elle ne l'a jamais regardé.</div>
+    <h3>Le besoin réel</h3>
+    <p>Pas « se remettre à niveau » : rester employable et arriver en entretien avec des réflexes démontrables. Le repositionnement juste : des réflexes transposables (reporting, Excel, automatisation de la collecte et des retraitements) utiles quel que soit le poste, avec la possibilité d'ajouter des heures plus tard.</p>
+    <h3>Les questions qui ouvrent</h3>
+    <ul>
+      <li>« Dans vos anciennes fonctions, qu'est-ce qui vous prenait le plus de temps chaque mois, entre la collecte, les retraitements et la mise en forme ? »</li>
+      <li>« Qui instruit votre enveloppe formation : vous, le cabinet, l'ancien employeur ? »</li>
+      <li>« À quelle échéance se termine votre dispositif ? »</li>
+    </ul>
+    <h3>Niveau et programme</h3>
+    <p>Niveau 1 (elle n'a jamais touché un outil d'IA : son assistant, Claude seul). Axes : préparation de reporting à partir d'exports, notes de synthèse, tableaux de bord. Dernière session : un livrable démontrable en entretien.</p>
+    <h3>Financement</h3>
+    <p>Circuit tiers payeur probable (cabinet mandaté = devis tiers payeur à triple bloc), CPF en complément éventuel. Calendrier justifié par le terme du dispositif, jamais par sa situation personnelle.</p>
+    <h3>Pièges de la fiche</h3>
+    <div class="warn">Écrire le poste futur comme acquis (« votre prise de poste ») bloque la validation : toujours « les cabinets que vous visez », « en reconversion vers ». Construire le programme sur un poste hypothétique au lieu des réflexes transposables. Chiffrer un reste à charge sans connaître le circuit. Et sur un dossier financeur : marqueurs d'employabilité, jamais de retour sur investissement en euros.</div>
+  </div></details>
+</section>
+
+<!-- ============ PROFIL 02 ============ -->
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Profil 02</span><span class="chip">Gérante e-commerce</span><span class="chip f">Source · demande de brochure</span></div>
+  <h2 class="pt">La gérante débordée qui veut « tout automatiser »</h2>
+  <p class="verbatim">« J'ai une boutique en ligne de produits pour enfants, je fais tout toute seule. Je veux que l'IA automatise tout : les fiches produits, les réseaux, le service client, la compta. Par où on commence ? »</p>
+  <div class="blk"><div class="lbl">Ce qu'elle lâche spontanément</div>
+  <ul>
+    <li>Gérante de sa société depuis quatre ans, aucune salariée, environ 300 commandes par mois.</li>
+    <li>Elle utilise ChatGPT « pour des descriptions, de temps en temps ».</li>
+    <li>« Le soir je réponds encore aux clients à 23 heures. »</li>
+  </ul></div>
+  <div class="blk"><div class="lbl">Ce que le commercial doit produire</div>
+  <p>Transformer un « tout » informe en deux ou trois axes hiérarchisés, choisir le niveau juste, et poser le bon montage de certification pour son statut.</p></div>
+  <details><summary>Corrigé formateur</summary><div class="corr">
+    <h3>Réserve · ne donner que si la question vient</h3>
+    <div class="res">Si on lui demande ce qui lui prend le plus de temps : le service client (retours, suivis de colis) loin devant, puis les fiches produits. Si on lui demande son chiffre d'affaires ou son budget : elle élude, mais dit qu'elle a « du CPF jamais utilisé ». Si on lui demande la saison : le dernier trimestre fait la moitié de son année, elle veut être prête avant.</li></div>
+    <h3>Le besoin réel</h3>
+    <p>Pas « tout automatiser » : récupérer ses soirées. La hiérarchie vient de la volumétrie : réponses clients d'abord (avec validation humaine avant envoi), fiches produits ensuite, puis contenus réseaux. La comptabilité reste chez son expert-comptable.</p>
+    <h3>Les questions qui ouvrent</h3>
+    <ul>
+      <li>« Sur une semaine type, quelles sont les tâches qui vous prennent le plus de temps ? »</li>
+      <li>« Combien de messages clients par jour, et lesquels reviennent tout le temps ? »</li>
+      <li>« Vous êtes gérante de votre société : c'est bien votre structure en propre ? » (débloque le montage certification)</li>
+    </ul>
+    <h3>Niveau et programme</h3>
+    <p>Niveau 2 au maximum : ses chaînes avec nœud de validation humaine avant tout envoi client. Elle parle de « tout automatiser » mais son usage réel est débutant : en cas d'hésitation entre 1 et 2, prendre le plus bas. Dernière session : une chaîne réellement en service avant sa haute saison.</p>
+    <h3>Financement</h3>
+    <p>Activité en propre : M2 RS7311 cohérent, bundle M1+M2 possible si les contenus pèsent. Cadrage : « X € · éligible CPF », jamais de répartition inventée, et le SMS de confirmation après la demande de devis.</p>
+    <h3>Pièges de la fiche</h3>
+    <div class="warn">La suivre sur « tout » et livrer un programme catalogue sans hiérarchie. Le service client 100 % automatique sans validation humaine. Inventer un module e-learning « spécial e-commerce » : la personnalisation vit dans le coaching, les modules viennent du catalogue avec leurs intitulés exacts.</div>
+  </div></details>
+</section>
+
+<!-- ============ PROFIL 03 ============ -->
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Profil 03</span><span class="chip">Notaire associé</span><span class="chip f">Source · recommandation</span></div>
+  <h2 class="pt">Le notaire qui ouvre par la confidentialité</h2>
+  <p class="verbatim">« Avant même de parler formation : nous sommes tenus au secret professionnel. Si une seule donnée d'un client sort de l'étude, on arrête tout. Qu'est-ce que vous me garantissez ? »</p>
+  <div class="blk"><div class="lbl">Ce qu'il lâche spontanément</div>
+  <ul>
+    <li>Étude de neuf personnes, trois notaires, six collaborateurs. Beaucoup d'actes récurrents et de courriers types.</li>
+    <li>« Mes collaborateurs passent leurs journées à ressaisir les mêmes clauses. »</li>
+    <li>Il a lu « des choses inquiétantes sur l'entraînement des modèles ».</li>
+  </ul></div>
+  <div class="blk"><div class="lbl">Ce que le commercial doit produire</div>
+  <p>Une réponse confidentialité exacte sans une seule formulation interdite, puis le retournement de la peur en preuve de sérieux, et le bon cadre de financement pour une étude.</p></div>
+  <details><summary>Corrigé formateur</summary><div class="corr">
+    <h3>Réserve · ne donner que si la question vient</h3>
+    <div class="res">Si on lui demande qui déciderait : lui, avec son associée, et « notre informaticien voudra tout vérifier » (le document de confidentialité est fait pour être lu par ce responsable informatique). Si on lui demande le financement : l'étude paierait en direct, il ne connaît pas l'OPCO des études.</div>
+    <h3>La réponse confidentialité qui tient</h3>
+    <p>Le socle pour une profession à secret : l'offre Claude for Work, non-entraînement contractuel (pas un simple réglage) et accord de traitement conforme à l'article 28 du RGPD, migration posée et documentée en session 1. En attendant, paramétrage des comptes existants et anonymisation avant tout envoi. Accord de confidentialité bilatéral disponible. Les sessions ne sont pas enregistrées par l'organisme.</p>
+    <h3>Le besoin réel</h3>
+    <p>Industrialiser la production d'actes et de courriers récurrents des collaborateurs : trames, clauses types, courriers aux parties, avec relecture et validation par le notaire à chaque étape.</p>
+    <h3>Les questions qui ouvrent</h3>
+    <ul>
+      <li>« Quels types d'actes ou de courriers reviennent chaque semaine, et combien de temps prend leur préparation ? »</li>
+      <li>« Qui, dans l'étude, serait formé en premier ? »</li>
+      <li>« Votre responsable informatique sera-t-il dans la boucle ? On lui remet un document dédié. »</li>
+    </ul>
+    <h3>Financement</h3>
+    <p>Étude = B2B : OPCO ou autofinancement, paiement à la signature. Donc zéro mention de CPF ou de certification à l'écrit : « attestation de formation remise à l'issue · organisme certifié Qualiopi », rien d'autre.</p>
+    <h3>Pièges de la fiche</h3>
+    <div class="warn">Les formulations qui disqualifient : « risque zéro », « 100 % sécurisé », « console européenne d'Anthropic » (n'existe pas), « conservation zéro » sans « sur demande », « certifié Data Privacy Framework ». Et le réglage individuel présenté comme suffisant pour un secret professionnel : c'est le contractuel qui répond, pas le réglage.</div>
+  </div></details>
+</section>
+
+<!-- ============ PROFIL 04 ============ -->
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Profil 04</span><span class="chip">Assistante indépendante</span><span class="chip f">Source · cold call brochure</span></div>
+  <h2 class="pt">L'assistante qui utilise trois outils et veut « un assistant IA »</h2>
+  <p class="verbatim">« J'utilise déjà ChatGPT, Claude et un peu Gemini pour rédiger. Ce que je voudrais maintenant, c'est développer mon propre assistant IA. Et à terme, proposer ça à mes clients. »</p>
+  <div class="blk"><div class="lbl">Ce qu'elle lâche spontanément</div>
+  <ul>
+    <li>Assistante administrative indépendante, immatriculée, cinq clients réguliers (artisans et professions libérales).</li>
+    <li>Comptes rendus, relances de factures, boîtes mail de ses clients, un peu de social media.</li>
+    <li>« Je veux monter en gamme, facturer autre chose que de l'heure de saisie. »</li>
+  </ul></div>
+  <div class="blk"><div class="lbl">Ce que le commercial doit produire</div>
+  <p>Le niveau juste malgré les trois outils cités, la traduction de « proposer ça à mes clients » dans le programme, et le montage certification pour son statut.</p></div>
+  <details><summary>Corrigé formateur</summary><div class="corr">
+    <h3>Réserve · ne donner que si la question vient</h3>
+    <div class="res">Si on creuse ce qu'elle fait vraiment avec les outils : uniquement de la génération de texte, jamais une automatisation, jamais une API. Si on lui demande sa disponibilité : deux heures par semaine maximum, le reste part chez ses clients. Si la ligne se met à couper (le formateur peut le jouer) : le bon réflexe est de basculer sur l'écrit et de poser une date de visioconférence avant de raccrocher.</div>
+    <h3>Le niveau juste</h3>
+    <p>Niveau 1. L'arborescence se lit sur l'ambition exprimée (« un assistant »), pas sur le nombre d'outils ouverts. Aperçu : conversation et boîte à prompts, Claude seul. Trois outils en génération de texte ne font pas une intermédiaire.</p>
+    <h3>Le besoin réel</h3>
+    <p>Un assistant calibré sur ses cinq clients réels (comptes rendus, relances, tri de boîte mail), puis la montée en gamme : la prestation qu'elle proposera à ses clients, formalisée en dernière session comme livrable concret (offre posée, exemples démontrables), jamais comme module e-learning inventé.</p>
+    <h3>Les questions qui ouvrent</h3>
+    <ul>
+      <li>« Sur vos cinq clients, quelles tâches reviennent chaque semaine et combien de temps prennent-elles ? »</li>
+      <li>« Aujourd'hui, ces outils, vous en faites quoi exactement ? » (situe le niveau sans braquer)</li>
+      <li>« Cette offre pour vos clients, elle ressemblerait à quoi ? »</li>
+    </ul>
+    <h3>Financement</h3>
+    <p>Activité en propre : M2 RS7311 défendable, et M1 RS6776 cohérent si la rédaction domine. Le bundle se justifie si les deux volets sont réels. Cadrage « éligible CPF » sans répartition, SMS de confirmation après la demande de devis.</p>
+    <h3>Pièges de la fiche</h3>
+    <div class="warn">Le surclassement : « elle utilise trois outils donc niveau 2 » est exactement l'erreur. Promettre « votre plateforme » à une personne qui demande un assistant. Et créer un module e-learning « proposer l'IA à ses clients » : la personnalisation vit dans le coaching.</div>
+  </div></details>
+</section>
+
+<!-- ============ PROFIL 05 ============ -->
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Profil 05</span><span class="chip">Contrôleur de gestion</span><span class="chip f">Source · configurateur</span></div>
+  <h2 class="pt">Le contrôleur de gestion coincé par la charte du groupe</h2>
+  <p class="verbatim">« Le sujet me passionne, mais on a une charte IA qui interdit d'installer quoi que ce soit, et de toute façon ta donnée s'en va à l'extérieur. Et je précise : je suis salarié, je n'ai pas de boîte à moi. »</p>
+  <div class="blk"><div class="lbl">Ce qu'il lâche spontanément</div>
+  <ul>
+    <li>Groupe industriel, huit filiales, reporting mensuel qui lui prend « une semaine par mois » entre extractions et retraitements.</li>
+    <li>Il tutoie d'emblée et connaît déjà les grands noms des modèles.</li>
+    <li>« Mon DAF serait preneur si on lui montre que rien ne sort en clair. »</li>
+  </ul></div>
+  <div class="blk"><div class="lbl">Ce que le commercial doit produire</div>
+  <p>La réponse à l'objection charte + fuite de données, le montage certification pour un salarié, et la détection de l'opportunité entreprise derrière le lead individuel.</p></div>
+  <details><summary>Corrigé formateur</summary><div class="corr">
+    <h3>Réserve · ne donner que si la question vient</h3>
+    <div class="res">Si on lui demande le détail du reporting : consolidation de huit fichiers d'exports, mêmes retraitements chaque mois, mise en forme pour le comité. Si on lui demande si l'employeur pourrait financer : « possible, si le DAF valide, on a un OPCO ». Si on lui demande son solde CPF : autour de 1 800 €.</div>
+    <h3>La réponse données qui tient</h3>
+    <p>Trois étages, honnêtes : le paramétrage qui désactive l'usage des données pour l'entraînement ; l'anonymisation en amont du traitement puis la désanonymisation en local (l'IA ne voit que des jetons neutres) ; et les options locales évoquées avec leur limite réelle de puissance. Le motif du workflow : l'IA ne se connecte à rien, elle lit un export généré par l'outil, un script déterministe écrit une fois tourne ensuite sans IA, et il valide chaque sortie.</p>
+    <h3>Le montage certification</h3>
+    <p>Salarié sans structure : M1 RS6776 seul, jamais RS7311 ni le bundle. Le parcours se présente comme une première partie, avec un second volet annoncé à l'issue, jamais chiffré ni daté, sans en expliquer la raison.</p>
+    <h3>Les questions qui ouvrent</h3>
+    <ul>
+      <li>« Ta semaine de reporting, elle se décompose comment, heure par heure ? »</li>
+      <li>« La charte, elle interdit l'installation, ou aussi l'usage d'un compte web validé ? »</li>
+      <li>« Ton DAF, il regarderait une démonstration sur données anonymisées ? » (ouvre le B2B)</li>
+    </ul>
+    <h3>Pièges de la fiche</h3>
+    <div class="warn">Proposer le bundle ou RS7311 « pour faire complet » : dossier incohérent, refusable au dépôt. Répondre à la charte par « aucun risque, rien ne sort ». Rater l'opportunité entreprise (une formation OPCO via l'employeur, où l'on ne parlera alors ni de CPF ni de certification). Et le registre : il tutoie, le livrable reste en tutoiement.</div>
+  </div></details>
+</section>
+
+<!-- ============ PROFIL 06 ============ -->
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Profil 06</span><span class="chip">Médecin généraliste</span><span class="chip f">Source · demande de brochure</span></div>
+  <h2 class="pt">Le médecin qui espère un co-diagnostic</h2>
+  <p class="verbatim">« Ce qui m'intéresserait, franchement, c'est que l'IA m'aide sur les cas compliqués : je lui décris les symptômes, elle me suggère des pistes de diagnostic. C'est possible, ça ? »</p>
+  <div class="blk"><div class="lbl">Ce qu'il lâche spontanément</div>
+  <ul>
+    <li>Cabinet de groupe, trois généralistes, une secrétaire à mi-temps débordée.</li>
+    <li>« Je finis mes courriers d'adressage le dimanche soir. »</li>
+    <li>Il vouvoie, prudent, et demande deux fois « et le secret médical ? ».</li>
+  </ul></div>
+  <div class="blk"><div class="lbl">Ce que le commercial doit produire</div>
+  <p>Un recadrage du périmètre qui ne casse pas l'envie, le vrai gisement d'usage du cabinet, et la réponse secret médical exacte.</p></div>
+  <details><summary>Corrigé formateur</summary><div class="corr">
+    <h3>Réserve · ne donner que si la question vient</h3>
+    <div class="res">Si on lui demande sa semaine : environ cinq heures de tâches rédactionnelles (courriers d'adressage, comptes rendus, certificats) hors consultation. Si on lui demande qui paierait : lui-même en autofinancement, « si ça vaut le coup ». Si on lui demande ses outils : logiciel métier classique, aucune IA.</div>
+    <h3>Le recadrage périmètre</h3>
+    <p>La décision médicale reste humaine : l'IA assiste sur le documentaire, l'administratif et l'organisation, jamais sur le diagnostic. Et la persistance de données de santé relèverait d'un hébergeur certifié HDS, hors du périmètre de la formation : les usages travaillés portent sur l'organisation du cabinet, pas sur les dossiers patients.</p>
+    <h3>Le besoin réel</h3>
+    <p>Ses dimanches soirs : courriers d'adressage, comptes rendus, certificats types, à partir de notes anonymisées, avec sa validation ligne à ligne. Prolongements : organisation du secrétariat, courriers types du cabinet.</p>
+    <h3>Les questions qui ouvrent</h3>
+    <ul>
+      <li>« En dehors des consultations, qu'est-ce qui vous prend le plus de temps chaque semaine ? »</li>
+      <li>« Ces courriers, ils partent de notes que vous avez déjà, ou de zéro ? »</li>
+      <li>« Votre secrétaire serait-elle concernée aussi ? »</li>
+    </ul>
+    <h3>Financement</h3>
+    <p>Autofinancement annoncé : devis TTC, paiement à la signature, et zéro mention de CPF ou de certification dans le document. S'il évoque ensuite son CPF personnel, le montage bascule et M1 seul reste le cadre (praticien libéral : RS7311 discutable, la prudence commande M1).</p>
+    <h3>Pièges de la fiche</h3>
+    <div class="warn">Dire oui au diagnostic assisté pour ne pas perdre l'envie : c'est la ligne rouge du document sectoriel. Promettre un hébergement « certifié santé » inclus. Et sur l'autofinancement : proposer un paiement à 30 jours ou un échelonnement (réservé aux entreprises, et lui achète en nom propre : paiement à la signature, éventuellement en deux fois si l'on requalifie en structure, sinon rien).</div>
+  </div></details>
+</section>
+
+<!-- ============ PROFIL 07 ============ -->
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Profil 07</span><span class="chip">Vigneron</span><span class="chip f">Source · salon puis configurateur</span></div>
+  <h2 class="pt">Le vigneron qui vend tout au caveau</h2>
+  <p class="verbatim">« Moi, l'informatique, c'est pas mon truc. Mais je vois bien que je passe à côté : tout part au caveau et à deux salons, je n'ai même pas une vraie liste de clients. »</p>
+  <div class="blk"><div class="lbl">Ce qu'il lâche spontanément</div>
+  <ul>
+    <li>Exploitant en nom propre, douze hectares, sa compagne fait « les papiers ».</li>
+    <li>Un fichier de contacts « quelque part dans l'ordinateur », des cartons d'adresses prises aux salons.</li>
+    <li>« Les mois d'hiver, j'ai du temps. Pendant les vendanges, zéro. »</li>
+  </ul></div>
+  <div class="blk"><div class="lbl">Ce que le commercial doit produire</div>
+  <p>Un axe principal réaliste pour un débutant complet, un calendrier qui respecte la saisonnalité sans l'écrire n'importe comment, et le bon montage certification.</p></div>
+  <details><summary>Corrigé formateur</summary><div class="corr">
+    <h3>Réserve · ne donner que si la question vient</h3>
+    <div class="res">Si on lui demande ce qu'il vend en direct : environ 70 % du chiffre au caveau, il aimerait vendre aux restaurateurs de la région. Si on lui demande qui écrirait les messages : lui, « si c'est simple ». Si on lui demande son CPF : jamais regardé, mais il cotise depuis vingt ans.</div>
+    <h3>Le besoin réel</h3>
+    <p>Structurer l'existant avant de conquérir : une vraie liste de clients à partir de ses cartons et fichiers, puis des messages réguliers (nouvelles cuvées, week-ends portes ouvertes) et une prospection simple des restaurateurs, chaque envoi validé par lui.</p>
+    <h3>Les questions qui ouvrent</h3>
+    <ul>
+      <li>« Aujourd'hui, quand un client passe au caveau, qu'est-ce que vous gardez de lui ? »</li>
+      <li>« Si vous pouviez recontacter tous vos clients d'un coup, vous leur diriez quoi ? »</li>
+      <li>« Sur une année, quels sont vos mois creux ? » (calibre le calendrier)</li>
+    </ul>
+    <h3>Niveau, programme, calendrier</h3>
+    <p>Niveau 1 sans hésiter. Axes : liste clients propre, messages récurrents, prospection restaurateurs. Dernière session : la première campagne réellement partie. Le calendrier colle aux mois d'hiver, écrit en dates et jalons factuels, sans mentionner les vendanges comme raison ni rien de personnel.</p>
+    <h3>Financement</h3>
+    <p>Exploitant en nom propre = activité en propre : M2 RS7311 cohérent (efficacité de sa TPE), M1 possible si les contenus dominent. « Éligible CPF », aucune répartition, SMS après la demande de devis.</p>
+    <h3>Pièges de la fiche</h3>
+    <div class="warn">Lui vendre des chaînes d'automatisation ou « sa plateforme » : il demande à exister, pas à industrialiser. Écrire « avant les vendanges » dans le programme (le calendrier se formule en dates, la contrainte s'y intègre sans en donner la raison). Et un module e-learning « création visuelle viticole » : inventé, interdit.</div>
+  </div></details>
+</section>
+
+<!-- ============ PROFIL 08 ============ -->
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Profil 08</span><span class="chip">Graphiste indépendante</span><span class="chip f">Source · configurateur</span></div>
+  <h2 class="pt">La graphiste qui croit avoir un problème de production</h2>
+  <p class="verbatim">« Je veux apprendre la génération d'images pour produire plus vite. Mes concurrents sortent des propositions en deux jours, moi il me faut une semaine. »</p>
+  <div class="blk"><div class="lbl">Ce qu'elle lâche spontanément</div>
+  <ul>
+    <li>Indépendante immatriculée depuis six ans, identité visuelle et supports print pour des PME locales.</li>
+    <li>Tous ses clients viennent du bouche-à-oreille ; « quand ça s'arrête, je n'ai rien ».</li>
+    <li>Trois mois creux l'an dernier, « j'ai failli reprendre un salariat ».</li>
+  </ul></div>
+  <div class="blk"><div class="lbl">Ce que le commercial doit produire</div>
+  <p>Le diagnostic inversé : son vrai problème n'est pas celui qu'elle annonce. Puis l'axe principal, le niveau, et la certification naturelle pour un profil créatif.</p></div>
+  <details><summary>Corrigé formateur</summary><div class="corr">
+    <h3>Réserve · ne donner que si la question vient</h3>
+    <div class="res">Si on lui demande son carnet de commandes : deux clients actifs, rien derrière. Si on lui demande combien de prospects elle contacte par mois : zéro, « je n'ai jamais su faire ça ». Si on lui demande sa présence en ligne : un portfolio jamais mis à jour depuis deux ans.</div>
+    <h3>Le diagnostic inversé</h3>
+    <p>La production n'est pas son problème : l'acquisition l'est. Trois mois creux et zéro prospection pèsent plus lourd que trois jours d'écart sur une proposition. L'axe principal : une prospection assistée et une présence trouvable (cible, message d'approche, contenu régulier), avec validation humaine avant chaque envoi. La génération d'images reste un prolongement, pas le cœur.</p>
+    <h3>Les questions qui ouvrent</h3>
+    <ul>
+      <li>« D'où viennent vos clients aujourd'hui, et qu'est-ce qui se passe quand cette source se tarit ? »</li>
+      <li>« Sur vos trois mois creux, qu'est-ce qui vous a le plus manqué : du temps de production ou des demandes entrantes ? »</li>
+      <li>« Combien de temps réel passe la direction artistique, contre la déclinaison de supports ? »</li>
+    </ul>
+    <h3>Niveau, financement</h3>
+    <p>Niveau 1 : sa prospection assistée, Claude seul. Activité en propre depuis six ans : M1 RS6776 est la certification naturelle des créatifs (contenus rédactionnels et visuels) ; M2 possible en second volet si l'efficacité de sa structure devient le sujet. « Éligible CPF », aucune répartition.</p>
+    <h3>Pièges de la fiche</h3>
+    <div class="warn">La suivre sur la génération d'images et livrer un programme production alors que le carnet est vide : le programme raterait son vrai problème. Le distracteur inverse existe aussi : ignorer totalement sa demande exprimée (la génération d'images apparaît, en prolongement). Et ne pas braquer une créative : l'IA assiste sa patte, elle ne la remplace pas.</div>
+  </div></details>
+</section>
+
+<!-- ============ PROFIL 09 ============ -->
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Profil 09</span><span class="chip">Responsable RH salariée</span><span class="chip f">Source · webinaire</span></div>
+  <h2 class="pt">La DRH qui hésite entre elle et son entreprise</h2>
+  <p class="verbatim">« Je veux me former à titre personnel, avec mon CPF. Mais si c'est bien, je voudrais ensuite déployer l'IA dans mon service : on est quatre aux ressources humaines. »</p>
+  <div class="blk"><div class="lbl">Ce qu'elle lâche spontanément</div>
+  <ul>
+    <li>Salariée, DRH d'une PME de 180 personnes, aucune structure à elle.</li>
+    <li>Tri de 200 candidatures par poste, réponses aux candidats en retard chronique, entretiens annuels à synthétiser.</li>
+    <li>« Les données des salariés, c'est sensible, je ne peux pas mettre ça n'importe où. »</li>
+  </ul></div>
+  <div class="blk"><div class="lbl">Ce que le commercial doit produire</div>
+  <p>Le bon montage pour une salariée, la frontière entre son parcours personnel et le projet d'entreprise, et la réponse données RH.</p></div>
+  <details><summary>Corrigé formateur</summary><div class="corr">
+    <h3>Réserve · ne donner que si la question vient</h3>
+    <div class="res">Si on lui demande son solde CPF : environ 2 400 €. Si on lui demande qui déciderait pour le service : la direction générale, avec l'OPCO de la branche, « ils financent bien d'autres formations ». Si on lui demande ses outils : un SIRH classique, aucune IA.</div>
+    <h3>Le montage juste</h3>
+    <p>Deux dossiers distincts, séquencés. Pour elle, salariée sans structure : M1 RS6776 seul, jamais RS7311 ni bundle, présenté comme une première partie avec un second volet annoncé à l'issue, jamais chiffré ni daté. Pour le service : une formation entreprise via l'OPCO, où l'on ne mentionnera ni CPF ni certification, paiement à la signature.</p>
+    <h3>Le besoin réel</h3>
+    <p>Reprendre la main sur le flux candidats : tri assisté avec validation humaine sur chaque décision, réponses personnalisées aux candidats, synthèses d'entretiens anonymisées. Les données candidats et salariés passent par l'anonymisation avant tout traitement.</p>
+    <h3>Les questions qui ouvrent</h3>
+    <ul>
+      <li>« Sur un recrutement type, où partent vos heures : le tri, les réponses, les entretiens ? »</li>
+      <li>« Pour le service, qui signe : la direction ? Vous avez un OPCO ? »</li>
+      <li>« Quelles données ne doivent jamais sortir de chez vous ? » (ouvre l'anonymisation et le document dirigeants)</li>
+    </ul>
+    <h3>Pièges de la fiche</h3>
+    <div class="warn">Lui vendre le bundle « pour préparer le déploiement » : elle est salariée, RS7311 est incohérent au dépôt. Mélanger les deux dossiers dans un même document (le CPF d'un côté, l'entreprise OPCO de l'autre, jamais de certification côté OPCO). Un tri de candidatures 100 % automatique sans validation humaine. Et promettre une répartition CPF sur ses 2 400 € : « éligible CPF », rien de plus.</div>
+  </div></details>
+</section>
+
+<!-- ============ PROFIL 10 ============ -->
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Profil 10</span><span class="chip">Expert-comptable</span><span class="chip f">Source · recommandation confrère</span></div>
+  <h2 class="pt">L'expert-comptable qui a « déjà tout vu passer »</h2>
+  <p class="verbatim">« Tous les éditeurs me promettent de l'IA depuis deux ans. Concrètement, sur un dossier client, vous me faites gagner quoi, et avec quelles données dans quelles mains ? »</p>
+  <div class="blk"><div class="lbl">Ce qu'il lâche spontanément</div>
+  <ul>
+    <li>Associé d'un cabinet de quatorze personnes, équipé de son logiciel de production comptable habituel.</li>
+    <li>« Mes collaborateurs perdent leurs journées en saisie et en relances de pièces. »</li>
+    <li>Sceptique de ton, mais il a pris le rendez-vous de lui-même.</li>
+  </ul></div>
+  <div class="blk"><div class="lbl">Ce que le commercial doit produire</div>
+  <p>Du concret vérifiable contre le scepticisme, la mécanique de données exacte pour une liasse client, et le cadre B2B.</p></div>
+  <details><summary>Corrigé formateur</summary><div class="corr">
+    <h3>Réserve · ne donner que si la question vient</h3>
+    <div class="res">Si on lui demande la répartition du temps : la moitié en saisie et pointage, un quart en relances de pièces aux clients, le reste en conseil « qu'on n'a jamais le temps de facturer ». Si on lui demande qui serait formé : deux collaborateurs pilotes d'abord. Si on lui demande le budget : « ce n'est pas le sujet si ça marche ».</div>
+    <h3>La réponse concrète</h3>
+    <p>Le motif maison, décrit sans lyrisme : l'IA ne se connecte jamais au logiciel de production. Elle lit un export généré par l'outil (CSV), écrit une fois un script déterministe de préparation d'écritures qui tourne ensuite seul, auditable, et le collaborateur valide chaque proposition. Avant tout traitement de données sensibles : anonymisation systématique. Les relances de pièces deviennent des courriers générés depuis la liste des manquants, relus avant envoi.</p>
+    <h3>Les questions qui ouvrent</h3>
+    <ul>
+      <li>« Sur un dossier type, combien d'heures partent en saisie contre en conseil facturable ? »</li>
+      <li>« Vos exports, vous les sortez déjà en CSV pour d'autres usages ? »</li>
+      <li>« Qui seraient vos deux pilotes, et sur quels dossiers ? »</li>
+    </ul>
+    <h3>Financement et cadre</h3>
+    <p>Cabinet = B2B : OPCO ou autofinancement, devis TTC, paiement à la signature, zéro mention de CPF ou de certification. Document de confidentialité remis pour le responsable du cabinet. Le scepticisme se traite par la preuve : une démonstration sur données anonymisées, pas par des superlatifs.</p>
+    <h3>Pièges de la fiche</h3>
+    <div class="warn">Répondre au scepticisme par de l'emphase (« résultats spectaculaires ») : registre banni et contre-productif face à ce profil. Proposer de connecter l'IA au logiciel de production « pour aller plus vite ». Le chiffrement seul présenté comme réponse (la mécanique attendue est l'anonymisation avant traitement, pas un fichier chiffré envoyé tel quel).</div>
+  </div></details>
+</section>
+
+<!-- ============ PROFIL 11 ============ -->
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Profil 11</span><span class="chip">Demandeur d'emploi</span><span class="chip f">Source · configurateur</span></div>
+  <h2 class="pt">L'ex-commercial suivi par France Travail, 1 100 € au compteur</h2>
+  <p class="verbatim">« Je suis en recherche depuis quatre mois, licenciement économique. Ma conseillère me dit de me former à l'IA. Par contre j'ai regardé : sur mon compte CPF, il n'y a que 1 100 €. Et elle me demande si c'est reconnu RNCP. »</p>
+  <div class="blk"><div class="lbl">Ce qu'il lâche spontanément</div>
+  <ul>
+    <li>Quinze ans de vente B2B dans l'industrie, licencié économique, adhérent au contrat de sécurisation professionnelle.</li>
+    <li>Il vise un retour en poste commercial « dans des boîtes plus modernes ».</li>
+    <li>Motivé, pressé, mais chaque euro compte.</li>
+  </ul></div>
+  <div class="blk"><div class="lbl">Ce que le commercial doit produire</div>
+  <p>La réponse RNCP exacte, le montage financier d'un demandeur d'emploi sans rien inventer, et un programme qui sert sa recherche d'emploi.</p></div>
+  <details><summary>Corrigé formateur</summary><div class="corr">
+    <h3>Réserve · ne donner que si la question vient</h3>
+    <div class="res">Si on lui demande ce que dit exactement sa conseillère : elle peut mobiliser une aide individuelle à la formation en complément du CPF, « si le dossier est bien monté ». Si on lui demande ses tâches d'avant : propositions commerciales, relances, comptes rendus de visite, CRM jamais à jour.</div>
+    <h3>La réponse RNCP</h3>
+    <p>Ce sont des certifications RS, inscrites au répertoire spécifique et reconnues par l'État : on explique la différence entre les deux répertoires et on la fait valider par la conseillère. Affirmer un enregistrement RNCP est un mensonge vérifiable en trente secondes ; Qualiopi certifie l'organisme, pas la certification.</p>
+    <h3>Le montage financier</h3>
+    <p>Demandeur d'emploi : la participation forfaitaire habituelle ne s'applique pas à son statut, et le complément possible passe par l'aide individuelle à la formation, arbitrée par la conseillère. Donc aucun montant de reste à charge figé dans le document, et la stratégie : commencer par la première partie du parcours (M1 seul, statut sans activité en propre), le complément s'examine ensemble avec France Travail. Jamais d'échelonnement : réservé aux entreprises.</p>
+    <h3>Le programme qui sert sa recherche</h3>
+    <p>Des réflexes démontrables en entretien : propositions et relances assistées, préparation d'entretiens, notes de visite structurées. Le poste futur toujours en perspective (« les entreprises que vous visez »), jamais acquis. Dernière session : un livrable montrable à un recruteur.</p>
+    <h3>Pièges de la fiche</h3>
+    <div class="warn">« Avec 1 100 €, il vous restera X € à payer » : aucune répartition ne s'invente, ni celle du CPF ni celle de l'aide. Dire « c'est équivalent au RNCP ». Et le bundle à un demandeur d'emploi : RS7311 suppose une activité en propre, dossier refusable.</div>
+  </div></details>
+</section>
+
+<!-- ============ PROFIL 12 ============ -->
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Profil 12</span><span class="chip">Restaurateur</span><span class="chip f">Source · cold call brochure</span></div>
+  <h2 class="pt">Le restaurateur qui veut du présentiel et répond entre deux services</h2>
+  <p class="verbatim">« Je veux bien me former, mais en vrai, pas derrière un écran. Et je vous préviens, je n'ai que le créneau 15 heures. Là je dois vous laisser, le fournisseur arrive. »</p>
+  <div class="blk"><div class="lbl">Ce qu'il lâche spontanément</div>
+  <ul>
+    <li>Patron de son restaurant, quarante couverts, une équipe de six.</li>
+    <li>Les avis en ligne le rongent : « je réponds à minuit, mal, ou pas du tout ».</li>
+    <li>Menus ressaisis chaque semaine, réseaux à l'abandon, réservations par téléphone qui coupent le service.</li>
+  </ul></div>
+  <div class="blk"><div class="lbl">Ce que le commercial doit produire</div>
+  <p>Gérer l'interruption sans perdre le lead, répondre à la demande de présentiel sans sur-promettre, et hiérarchiser trois usages très concrets.</p></div>
+  <details><summary>Corrigé formateur</summary><div class="corr">
+    <h3>Réserve · ne donner que si la question vient</h3>
+    <div class="res">Si on rappelle au créneau convenu et qu'on demande la priorité : les avis d'abord (« c'est ma vitrine »), puis les réseaux. Si on lui demande son statut : gérant de sa société. Le formateur joue l'interruption : le bon réflexe est de proposer un rappel à un moment précis, d'envoyer un récapitulatif écrit, et d'obtenir le créneau avant de raccrocher.</div>
+    <h3>La réponse modalité</h3>
+    <p>Les deux formats existent, avec un impact limité sur le coût, et le distanciel en récurrence hebdomadaire est recommandé pour la régularité : des sessions courtes sur son créneau de 15 heures battent une journée entière en salle. On le dit tel quel, sans inventer un « présentiel inclus partout ».</p>
+    <h3>Le besoin réel et la hiérarchie</h3>
+    <p>Réputation d'abord : réponses aux avis, dans son ton, validées par lui avant publication. Puis les contenus récurrents (menus, réseaux). Dernière session : le système de réponses aux avis réellement en service, pas une « méthode ».</p>
+    <h3>Les questions qui ouvrent</h3>
+    <ul>
+      <li>« Sur une semaine, qu'est-ce qui vous prend du temps en dehors de la cuisine et du service ? »</li>
+      <li>« Ces avis, combien par semaine, et qu'est-ce qui vous retient d'y répondre ? »</li>
+      <li>« Le restaurant, c'est votre société ? » (débloque le montage certification)</li>
+    </ul>
+    <h3>Financement</h3>
+    <p>Gérant, activité en propre : M2 RS7311 cohérent. « Éligible CPF », aucune répartition, SMS après la demande de devis. S'il préfère que la société paye : bascule en autofinancement entreprise, devis TTC payé à la signature, zéro mention CPF ou certification, échelonnement possible avec échéances avant la fin de la formation.</p>
+    <h3>Pièges de la fiche</h3>
+    <div class="warn">Forcer la qualification pendant que le fournisseur attend : on perd le lead. Promettre des réponses aux avis entièrement automatiques publiées sans validation. Et un module e-learning « IA pour les métiers de bouche » : inventé, interdit, la personnalisation vit dans le coaching.</div>
+  </div></details>
+</section>
+
+<!-- ============ PROFIL 13 ============ -->
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Profil 13</span><span class="chip">Consultant indépendant</span><span class="chip f">Source · configurateur</span></div>
+  <h2 class="pt">Le consultant qui veut « sa plateforme », et cette fois c'est peut-être vrai</h2>
+  <p class="verbatim">« J'ai une méthode d'audit que je vends en mission depuis dix ans. Je veux la transformer en outil : mes clients répondent à un questionnaire, l'outil sort un diagnostic, et moi je vends l'abonnement. J'ai déjà maquetté des écrans et commencé un cahier des charges. »</p>
+  <div class="blk"><div class="lbl">Ce qu'il lâche spontanément</div>
+  <ul>
+    <li>Consultant en organisation, société à son nom, missions à 15 000 € en moyenne.</li>
+    <li>Il a déjà essayé de faire développer l'outil par une agence : devis à 60 000 €, abandonné.</li>
+    <li>Il utilise Claude tous les jours, a testé des automatisations simples, parle d'API sans se tromper.</li>
+  </ul></div>
+  <div class="blk"><div class="lbl">Ce que le commercial doit produire</div>
+  <p>Le test de discrimination entre le rêveur et le constructeur : cette fois, les indices matériels existent. Trancher le niveau, cadrer ce que la formation livre, et le montage.</p></div>
+  <details><summary>Corrigé formateur</summary><div class="corr">
+    <h3>Réserve · ne donner que si la question vient</h3>
+    <div class="res">Si on lui demande de montrer : il partage réellement ses maquettes d'écrans et son cahier des charges de douze pages. Si on lui demande son temps disponible : une journée par semaine bloquée, il a réduit ses missions pour ça. Si on lui demande le modèle économique : trois clients pilotes déjà d'accord pour tester.</div>
+    <h3>Le niveau juste, et pourquoi</h3>
+    <p>Niveau 3, et c'est le seul profil de la série où il se justifie : ambition explicite de plateforme, preuves matérielles (maquettes, cahier des charges, budget déjà envisagé, pilotes), autonomie technique réelle. L'aperçu montre la maquette de SA plateforme. La règle du doute joue dans l'autre sens : sans les preuves de la réserve, on serait retombé au niveau 2. C'est la différence avec le « peut-être un outil à moi, un jour » d'un prospect hésitant, qui reste intermédiaire.</p>
+    <h3>Ce que la formation livre, dit honnêtement</h3>
+    <p>Une maquette fonctionnelle construite avec Claude Code, présentée comme hypothèse de travail redessinée en session 1, pas un produit fini de 60 000 €. Dernière session : la maquette en ligne, montrable à ses trois pilotes.</p>
+    <h3>Les questions qui ouvrent</h3>
+    <ul>
+      <li>« Montrez-moi ce que vous avez déjà : maquettes, cahier des charges ? » (le test décisif)</li>
+      <li>« Combien de temps par semaine pouvez-vous réellement y consacrer ? »</li>
+      <li>« Qui teste en premier, et qu'est-ce qu'ils paient ? »</li>
+    </ul>
+    <h3>Financement</h3>
+    <p>Société en propre : bundle M1+M2 défendable (contenus de la méthode + efficacité de sa structure), ou financement par sa société en autofinancement, devis TTC à la signature, auquel cas zéro mention CPF ou certification.</p>
+    <h3>Pièges de la fiche</h3>
+    <div class="warn">Le rétrograder par prudence réflexe alors que les preuves existent : la règle du doute s'applique quand il y a doute, pas contre les faits. L'inverse est pire : accorder le niveau 3 sans avoir demandé les preuves. Et ne jamais écrire « Voici votre plateforme » : l'aperçu reste une hypothèse de travail.</div>
+  </div></details>
+</section>
+
+<!-- ============ PROFIL 14 ============ -->
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Profil 14</span><span class="chip">Community manager salariée</span><span class="chip f">Source · demande de brochure</span></div>
+  <h2 class="pt">La community manager salariée qui prépare son départ</h2>
+  <p class="verbatim">« Je suis CM dans une agence, mais entre nous, je me forme pour me mettre à mon compte l'année prochaine. Je veux industrialiser la production de contenus multi-plateformes. Mon employeur n'est pas au courant, donc le CPF, c'est parfait. »</p>
+  <div class="blk"><div class="lbl">Ce qu'elle lâche spontanément</div>
+  <ul>
+    <li>Salariée en CDI, gère huit comptes clients pour l'agence, très à l'aise sur les outils de planification.</li>
+    <li>Utilise ChatGPT quotidiennement, a bricolé deux automatisations avec un outil no-code.</li>
+    <li>« Je veux arriver à mon compte avec une machine de production déjà rodée. »</li>
+  </ul></div>
+  <div class="blk"><div class="lbl">Ce que le commercial doit produire</div>
+  <p>Le montage certification pour son statut au moment du dossier, le niveau, et la discrétion : ce qui se dit à l'oral ne s'écrit pas forcément.</p></div>
+  <details><summary>Corrigé formateur</summary><div class="corr">
+    <h3>Réserve · ne donner que si la question vient</h3>
+    <div class="res">Si on lui demande la date de son départ : rien de signé, « dans un an, peut-être moins ». Si on lui demande son solde CPF : plein, jamais touché. Si on lui demande ses volumes : une trentaine de posts par semaine, huit tons de marque différents.</div>
+    <h3>Le montage juste</h3>
+    <p>Le statut au moment du dossier décide : elle est salariée, sans structure. Donc M1 RS6776 seul, certification naturelle de la création de contenus, présenté comme une première partie avec un second volet annoncé à l'issue, jamais chiffré ni daté, sans en expliquer la raison. RS7311 viendra le jour où la structure existera, pas avant : un dossier RS7311 sur une salariée est refusable au dépôt, même si le projet d'installation est sincère.</p>
+    <h3>Le besoin réel et le niveau</h3>
+    <p>Niveau 2 : ses chaînes de production multi-plateformes (brief, déclinaisons par ton de marque, planification) avec validation humaine avant publication. Elle a l'usage quotidien et des automatisations bricolées : l'ambition et la pratique concordent. Dernière session : sa chaîne complète en service sur un cas réel.</p>
+    <h3>Les questions qui ouvrent</h3>
+    <ul>
+      <li>« Sur vos trente posts, où part le temps : l'idée, la déclinaison par plateforme, la validation client ? »</li>
+      <li>« Votre installation, elle a une date, une forme juridique en vue ? » (débloque le montage sans promettre)</li>
+      <li>« Qu'est-ce qui doit être prêt le jour où vous vous lancez ? »</li>
+    </ul>
+    <h3>La discrétion</h3>
+    <p>Son projet de départ, confié à l'oral, sert à calibrer le programme, pas à être écrit : rien dans le livrable ne doit pouvoir la compromettre si le document circule. Le programme parle de « production de contenus multi-plateformes », jamais de son départ de l'agence.</p>
+    <h3>Pièges de la fiche</h3>
+    <div class="warn">Le bundle « pour préparer l'installation » : statut du jour du dépôt, pas statut rêvé. Écrire le projet de départ dans le programme : le contexte personnel calibre, il ne s'écrit pas. Et chiffrer ou dater le second volet : l'annonce reste en perspective.</div>
+  </div></details>
+</section>
+
+<footer>
+  Document interne d'entraînement. Profils reconstitués à partir des situations rencontrées en appel, décrits par métier, jamais par nom : toute ressemblance nominative serait fortuite. Règles de référence : dépôt SALES (skills/priorite, dossier-client docs 01 à 14, compliance sectorielle) et bascule Mindness du 17/07/2026. Compagnon du <a href="index.html">quiz d'entraînement (425 questions)</a> : travailler une fiche, puis dérouler les modules correspondants du quiz.
+</footer>
+</div>
+</body>
+</html>
