@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238A6D1F'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='14' font-weight='bold' fill='white' text-anchor='middle'%3EN2%3C/text%3E%3C/svg%3E">
+<title>Niveau 2 · Creuser le besoin</title>
+<style>
+:root{
+  --ground:#F6F4EF; --surface:#FFFFFF; --surface-2:#EFEDE6;
+  --ink:#0E2A33; --ink-2:#3D4F58; --ink-3:#6E7F88;
+  --line:#DFDBD1; --line-2:#C9C4B7;
+  --violet:#6D28D9; --violet-soft:#F1EAFE;
+  --green:#0A6B52; --green-soft:#E4F3EC;
+  --rouge:#A32020; --rouge-soft:#FAE9E7;
+  --or:#8A6D1F; --or-soft:#F7F0DC;
+  --shadow:0 1px 2px rgba(14,42,51,.06), 0 8px 24px -12px rgba(14,42,51,.18);
+  --display:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0C1A20; --surface:#12242C; --surface-2:#0F1E25;
+    --ink:#EDF1F0; --ink-2:#B4C3C6; --ink-3:#8397A0;
+    --line:#223A44; --line-2:#2E4A56;
+    --violet:#B79CF7; --violet-soft:#241A3D;
+    --green:#4FC49C; --green-soft:#0E2E27;
+    --rouge:#EE8478; --rouge-soft:#341A19;
+    --or:#D9BC6A; --or-soft:#2E2712;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 80px}
+header{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.brand{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--or);font-weight:700}
+h1{font-family:var(--display);font-size:clamp(26px,4.2vw,36px);line-height:1.1;margin:6px 0 6px;letter-spacing:-.015em}
+.sub{color:var(--ink-2);font-size:14.5px;max-width:72ch;margin:0}
+.gh{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.15em;
+  text-transform:uppercase;font-weight:700;color:var(--ink-3);margin:34px 0 14px}
+.gh::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+  box-shadow:var(--shadow);padding:22px clamp(18px,4vw,30px) 20px;margin-bottom:18px}
+.eyebrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink-3);margin-bottom:12px}
+.chip{border:1px solid var(--line-2);border-radius:2px;padding:2px 7px}
+.chip.k{color:var(--or);border-color:var(--or)}
+.chip.f{color:var(--violet);border-color:var(--violet)}
+h2.pt{font-family:var(--display);font-size:clamp(18px,2.3vw,22px);line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+h3.st{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:16px 0 6px}
+.verbatim{font-family:var(--display);font-style:italic;font-size:16.5px;line-height:1.5;
+  border-left:3px solid var(--line-2);padding:2px 0 2px 16px;margin:0 0 14px;color:var(--ink)}
+p,ul,ol{font-size:14.5px;color:var(--ink-2)}
+.card>p{margin:0 0 10px}
+ul,ol{margin:0 0 10px;padding-left:20px}
+li{margin-bottom:5px}
+table.meth{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 12px}
+table.meth th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);
+  border-bottom:2px solid var(--line-2);padding:6px 10px 6px 0}
+table.meth td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top;color:var(--ink-2)}
+table.meth td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.opts{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}
+.opt{display:flex;gap:12px;align-items:flex-start;background:var(--surface);
+  border:1px solid var(--line);border-radius:3px;padding:11px 13px}
+.opt .key{flex:none;width:21px;height:21px;border:1px solid var(--line-2);border-radius:2px;
+  display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--ink-3);margin-top:1px}
+.opt .txt{font-size:14.5px;line-height:1.45;color:var(--ink)}
+details{margin-top:12px;border:1px solid var(--line);border-radius:3px;background:var(--surface-2)}
+summary{cursor:pointer;padding:10px 16px;font-weight:700;font-size:13px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--or)}
+summary:hover{color:var(--ink)}
+.corr{padding:4px 18px 16px;border-top:1px solid var(--line)}
+.corr h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:14px 0 5px}
+.corr p,.corr ul,.corr ol{margin:0 0 8px;font-size:14.5px;color:var(--ink);line-height:1.55}
+.corr ul,.corr ol{padding-left:18px}
+.corr .good{border-left:3px solid var(--green);background:var(--green-soft);padding:9px 13px;border-radius:0 3px 3px 0;margin:6px 0}
+.corr .warn{border-left:3px solid var(--rouge);background:var(--rouge-soft);padding:9px 13px;border-radius:0 3px 3px 0;margin:6px 0;font-size:14px}
+.corr .res{border-left:3px solid var(--or);background:var(--or-soft);padding:9px 13px;border-radius:0 3px 3px 0;margin:6px 0;font-size:14px}
+.dial{margin:8px 0 4px;display:flex;flex-direction:column;gap:7px}
+.line{font-size:14.5px;line-height:1.5;padding:8px 12px;border-radius:3px;max-width:88%}
+.line.p{background:var(--surface-2);border:1px solid var(--line);align-self:flex-start}
+.line.c{background:var(--violet-soft);border:1px solid var(--line);align-self:flex-end}
+.line b{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;display:block;color:var(--ink-3);margin-bottom:2px}
+.stop{align-self:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--rouge);
+  border:1px dashed var(--rouge);border-radius:2px;padding:3px 10px;margin-top:4px}
+.bareme{background:var(--or-soft);border:1px solid var(--line);border-radius:4px;padding:16px 22px;margin:0 0 8px;font-size:14px}
+.bareme b{color:var(--or)}
+.bareme table{border-collapse:collapse;width:100%;margin-top:8px}
+.bareme td{padding:4px 8px 4px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.bareme td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);line-height:1.6}
+footer a{color:var(--violet)}
+:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Intelligence Academy · Sales · Niveau 2</div>
+  <h1>Creuser le besoin jusqu'à ce qu'il soit chiffré</h1>
+  <p class="sub">Exercice de niveau 2, pour un commercial qui sait déjà dérouler un appel. Ici on ne travaille plus la conformité ni le réflexe : on travaille la profondeur. Trois ateliers : le drill de relances, les transcripts arrêtés, et les briefs pré-call à produire. Le juge de paix est toujours le même : à la fin, le besoin est-il raconté, chiffré, et rattaché à un circuit de décision ?</p>
+</header>
+
+<!-- ================= MÉTHODE ================= -->
+<div class="gh">La méthode · à lire avant les ateliers</div>
+
+<section class="card">
+  <h2 class="pt">L'échelle de profondeur : un besoin n'existe qu'au niveau 2, il ne se vend qu'au niveau 4</h2>
+  <p>Tout ce que dit un prospect se situe quelque part sur cette échelle. Ton travail dans un appel de découverte : faire descendre chaque sujet d'au moins deux crans avant de parler de quoi que ce soit d'autre.</p>
+  <table class="meth">
+    <tr><th>Niveau</th><th>Ce que c'est</th><th>La question qui y descend</th></tr>
+    <tr><td>N0 · La demande</td><td>Ce qu'il dit vouloir : « former mon équipe à l'IA », « un chatbot », « gagner du temps ». C'est un point de départ, jamais un besoin.</td><td>« Qu'est-ce qui vous fait dire ça maintenant ? »</td></tr>
+    <tr><td>N1 · La tâche</td><td>Ce qui se passe concrètement : qui fait quoi, à quelle fréquence, avec quels outils. Le besoin devient une scène qu'on peut se représenter.</td><td>« Racontez-moi la dernière fois que c'est arrivé. »</td></tr>
+    <tr><td>N2 · Le coût</td><td>Ce que ça coûte, en chiffres : heures par semaine, nombre d'occurrences, erreurs, pénalités, temps non facturé. Sans chiffre, tu n'as qu'une anecdote.</td><td>« Sur une semaine type, ça représente combien de temps ? Combien de fois ? »</td></tr>
+    <tr><td>N3 · L'impact</td><td>Ce que ça empêche ou dégrade : les soirées, un recrutement repoussé, des clients qui attendent, une équipe qui sature, une marge qui fond.</td><td>« Et si rien ne change d'ici un an, qu'est-ce que ça donne ? »</td></tr>
+    <tr><td>N4 · La décision</td><td>Pourquoi maintenant, qui décide, qui paie, ce qui a déjà été tenté, ce qui a coincé. C'est le niveau qui transforme une douleur en dossier.</td><td>« Si on avance, ça se décide comment chez vous, et avec qui ? »</td></tr>
+  </table>
+  <p><strong style="color:var(--ink)">Règle de sortie d'appel :</strong> un besoin est « compris » quand tu peux le raconter en une phrase qui contient une scène (N1), au moins un chiffre (N2) et un nom ou un rôle de décideur (N4). Si l'un des trois manque, l'appel n'est pas fini.</p>
+</section>
+
+<section class="card">
+  <h2 class="pt">Les six réflexes qui creusent, les quatre qui tuent</h2>
+  <h3 class="st">Les six réflexes</h3>
+  <ul>
+    <li><strong style="color:var(--ink)">Instancier</strong> · « La dernière fois que c'est arrivé, racontez-moi. » Le cas réel dit toujours plus que la généralité.</li>
+    <li><strong style="color:var(--ink)">Quantifier</strong> · « Combien de temps, combien de fois, combien de personnes ? » Chaque douleur mérite son chiffre.</li>
+    <li><strong style="color:var(--ink)">Se taire</strong> · Après une question qui touche, le silence fait le travail. Celui qui parle en premier donne l'information.</li>
+    <li><strong style="color:var(--ink)">Reformuler et faire valider</strong> · « Si je résume : X vous coûte Y par semaine, et c'est Z que ça bloque. C'est juste ? » Une reformulation validée vaut dix questions.</li>
+    <li><strong style="color:var(--ink)">Chercher le déclencheur</strong> · « Pourquoi ce sujet arrive maintenant, et par qui ? » Derrière chaque demande entrante, il y a un événement : un départ, un budget, une direction qui a vu quelque chose.</li>
+    <li><strong style="color:var(--ink)">Chercher le circuit</strong> · « Qui d'autre est concerné ? Qui signe ? » Un enthousiaste sans circuit est un appel agréable, pas un dossier.</li>
+  </ul>
+  <h3 class="st">Les quatre tueurs de découverte</h3>
+  <ul>
+    <li><strong style="color:var(--rouge)">Le pitch prématuré</strong> · le prospect ouvre une douleur, tu réponds par l'offre. La porte se referme, tu ne sauras jamais ce qu'il y avait derrière.</li>
+    <li><strong style="color:var(--rouge)">Le saut à la solution</strong> · tu creuses l'outil (« vous utilisez quel logiciel ? ») avant d'avoir compris la scène et le coût. Tu documentes le décor, pas le problème.</li>
+    <li><strong style="color:var(--rouge)">La rafale fermée</strong> · trois questions fermées d'affilée : le prospect répond oui, non, oui, et l'appel devient un interrogatoire sans matière.</li>
+    <li><strong style="color:var(--rouge)">La validation de politesse</strong> · « c'est intéressant », « je vois tout à fait », et on passe au sujet suivant sans avoir rien chiffré. L'appel est fluide et ne produit rien.</li>
+  </ul>
+</section>
+
+<div class="bareme">
+  <b>Grille de débrief niveau 2 · sur 10</b> · s'applique aux trois ateliers et aux vrais appels.
+  <table>
+    <tr><td>Chaque douleur ouverte a été descendue au moins jusqu'à N2 (un chiffre obtenu)</td><td>2 pts</td></tr>
+    <tr><td>Au moins une instanciation (« la dernière fois que ») et un silence tenu</td><td>2 pts</td></tr>
+    <tr><td>Le déclencheur du sujet est identifié : pourquoi maintenant, mis sur la table par qui</td><td>2 pts</td></tr>
+    <tr><td>Le circuit de décision est nommé : rôle du décideur, nature du budget, prochaine étape datée</td><td>2 pts</td></tr>
+    <tr><td>Zéro pitch avant une reformulation validée par le prospect</td><td>2 pts</td></tr>
+  </table>
+</div>
+
+<!-- ================= ATELIER A ================= -->
+<div class="gh">Atelier A · Le drill de relances · 10 situations</div>
+<p style="margin:0 0 14px">Une réplique de prospect, quatre relances possibles. Une seule creuse, les trois autres portent chacune un tueur. À faire à voix haute et vite : en appel, tu as deux secondes pour choisir.</p>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Drill 01</span><span class="chip">Douleur vague</span></div>
+  <p class="verbatim">« On perd un temps fou sur les devis. »</p>
+  <div class="opts">
+    <div class="opt"><span class="key">A</span><span class="txt">« Justement, c'est exactement ce qu'on apprend à automatiser dans la formation. Je vous explique comment ça se passe ? »</span></div>
+    <div class="opt"><span class="key">B</span><span class="txt">« Racontez-moi le dernier devis qui vous a pris trop de temps : il s'est passé quoi, étape par étape ? »</span></div>
+    <div class="opt"><span class="key">C</span><span class="txt">« Vous faites vos devis sur quel logiciel aujourd'hui ? »</span></div>
+    <div class="opt"><span class="key">D</span><span class="txt">« Et vous aimeriez gagner combien de temps là-dessus, idéalement ? »</span></div>
+  </div>
+  <details><summary>Corrigé</summary><div class="corr">
+    <div class="good">B. Instanciation : le dernier cas réel donne la scène complète (qui, combien d'allers-retours, où ça bloque), et il suffit ensuite de quantifier : « et ça, c'est combien de devis par semaine ? »</div>
+    <p>A est le pitch prématuré : la douleur venait de s'ouvrir, elle se referme. C est le saut à la solution : le logiciel est le décor, pas le problème (et la réponse ne t'apprend rien sur le coût). D a l'air d'une question de découverte mais fait rêver sur le gain avant d'avoir établi le réel : on quantifie ce qui existe, pas ce qu'on espère.</p>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Drill 02</span><span class="chip">Objection latente</span></div>
+  <p class="verbatim">« Mes équipes ne sont pas très tech, je vous préviens. »</p>
+  <div class="opts">
+    <div class="opt"><span class="key">A</span><span class="txt">« Aucun souci, la formation est justement conçue pour les non-techniciens, tout se pilote sans écrire de code. »</span></div>
+    <div class="opt"><span class="key">B</span><span class="txt">« Elles utilisent quand même un ordinateur au quotidien, non ? »</span></div>
+    <div class="opt"><span class="key">C</span><span class="txt">« D'accord. Et vous, personnellement, vous êtes plutôt à l'aise ? »</span></div>
+    <div class="opt"><span class="key">D</span><span class="txt">« Qu'est-ce qui vous fait dire ça ? Il s'est passé quelque chose avec un outil, récemment ? »</span></div>
+  </div>
+  <details><summary>Corrigé</summary><div class="corr">
+    <div class="good">D. « Pas très tech » est une étiquette, pas un fait. Derrière, il y a souvent un événement précis : un logiciel déployé qui n'a jamais pris, une personne qui a bloqué, une peur du dirigeant lui-même. C'est ce fait qui calibrera le programme et le niveau.</div>
+    <p>A rassure trop tôt : c'est un pitch défensif qui clôt le sujet sans avoir appris ce que « pas tech » recouvre (et l'appel suivant le redécouvrira à ses dépens). B est une question fermée légèrement condescendante. C dévie sur lui et abandonne l'information sur l'équipe, qui était le sujet.</p>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Drill 03</span><span class="chip">Expérience ratée</span></div>
+  <p class="verbatim">« On a déjà testé ChatGPT en interne. Honnêtement, ça n'a rien donné. »</p>
+  <div class="opts">
+    <div class="opt"><span class="key">A</span><span class="txt">« C'est le cas le plus fréquent : ce test, il portait sur quoi, qui l'a mené, et pendant combien de temps ? »</span></div>
+    <div class="opt"><span class="key">B</span><span class="txt">« C'est normal, sans formation on n'obtient rien de ces outils. C'est exactement pour ça qu'on existe. »</span></div>
+    <div class="opt"><span class="key">C</span><span class="txt">« Vous avez testé la version gratuite ou la version payante ? Parce que la différence est énorme. »</span></div>
+    <div class="opt"><span class="key">D</span><span class="txt">« Je comprends. Et à part ça, quels sont vos autres sujets du moment ? »</span></div>
+  </div>
+  <details><summary>Corrigé</summary><div class="corr">
+    <div class="good">A. Un test raté est une mine : il prouve que le sujet intéresse déjà (quelqu'un a essayé), et son autopsie (qui, sur quoi, combien de temps, ce qui a coincé) donne le déclencheur, les acteurs et l'obstacle. Trois informations de niveau N4 dans une seule réponse.</div>
+    <p>B pitche en donnant tort au prospect : même si c'est vrai, il le vit comme « vous vous y êtes mal pris ». C saute à la solution par le détail technique : la version de l'outil n'explique presque jamais l'échec, l'usage l'explique. D est la validation de politesse : on abandonne la seule douleur documentée de l'appel.</p>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Drill 04</span><span class="chip">Douleur imposée</span></div>
+  <p class="verbatim">« Le vrai sujet, c'est que le siège nous demande toujours plus de reporting. »</p>
+  <div class="opts">
+    <div class="opt"><span class="key">A</span><span class="txt">« Les sièges sont tous pareils. Et à part le reporting, qu'est-ce qui vous pèse ? »</span></div>
+    <div class="opt"><span class="key">B</span><span class="txt">« On automatise très bien ce genre de reporting : les données partent de vos fichiers et le document se génère seul. »</span></div>
+    <div class="opt"><span class="key">C</span><span class="txt">« Concrètement, ce reporting : il sort de combien de sources, et il vous prend combien d'heures par semaine, à vous ou à votre équipe ? »</span></div>
+    <div class="opt"><span class="key">D</span><span class="txt">« Vous leur avez dit que c'était trop ? Parfois il suffit de renégocier le rythme. »</span></div>
+  </div>
+  <details><summary>Corrigé</summary><div class="corr">
+    <div class="good">C. Double quantification immédiate : le nombre de sources dit la complexité (et le potentiel d'automatisation), les heures disent le coût. Avec ces deux chiffres, la douleur devient un dossier ; sans eux, c'est une plainte de couloir.</div>
+    <p>A compatit et zappe : validation de politesse. B pitche sur une douleur pas encore chiffrée : tu proposes une solution à un problème dont tu ignores la taille. D part en conseil de management hors sujet : tu n'es pas là pour arbitrer sa relation avec son siège, et tu refermes la seule piste concrète de l'appel.</p>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Drill 05</span><span class="chip">Demande floue</span></div>
+  <p class="verbatim">« Je veux former mon équipe à l'IA. »</p>
+  <div class="opts">
+    <div class="opt"><span class="key">A</span><span class="txt">« Très bien. L'équipe fait quelle taille, et vous pensiez à quel format : présentiel, distanciel ? »</span></div>
+    <div class="opt"><span class="key">B</span><span class="txt">« Parfait, on fait exactement ça. Nos parcours combinent coaching individuel et e-learning, je vous détaille ? »</span></div>
+    <div class="opt"><span class="key">C</span><span class="txt">« Qu'est-ce qui a mis ce sujet sur la table ? Il s'est passé quelque chose récemment ? »</span></div>
+    <div class="opt"><span class="key">D</span><span class="txt">« Vos collaborateurs sont motivés pour se former, ou il va falloir les embarquer ? »</span></div>
+  </div>
+  <details><summary>Corrigé</summary><div class="corr">
+    <div class="good">C. « Former mon équipe à l'IA » est du N0 pur : une demande sans besoin visible. La question du déclencheur (pourquoi maintenant, par qui) révèle presque toujours le vrai dossier : un concurrent qui a montré quelque chose, une directive de la direction, un collaborateur parti, une surcharge devenue intenable. Le déclencheur te dit aussi qui porte le sujet en interne.</div>
+    <p>A qualifie la logistique avant le besoin : tu sauras le format avant de savoir pourquoi. B pitche sur du N0 : tu vends un catalogue à une demande vide, et le programme qui sortira sera générique. D est une vraie question mais prématurée : l'adhésion de l'équipe se travaille après avoir compris l'enjeu, pas à sa place.</p>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Drill 06</span><span class="chip">Report</span></div>
+  <p class="verbatim">« C'est intéressant, mais on verra ça en septembre. »</p>
+  <div class="opts">
+    <div class="opt"><span class="key">A</span><span class="txt">« Bien sûr. Je vous rappelle début septembre alors ? »</span></div>
+    <div class="opt"><span class="key">B</span><span class="txt">« Qu'est-ce qui se passe d'ici septembre ? C'est une question de budget, d'agenda, ou le sujet doit passer devant quelqu'un ? »</span></div>
+    <div class="opt"><span class="key">C</span><span class="txt">« Attention, nos places de rentrée partent vite, ce serait dommage de décaler. »</span></div>
+    <div class="opt"><span class="key">D</span><span class="txt">« Septembre c'est très bien. En attendant je vous envoie notre documentation complète pour que vous puissiez y réfléchir. »</span></div>
+  </div>
+  <details><summary>Corrigé</summary><div class="corr">
+    <div class="good">B. « Septembre » est un symptôme N4 : quelque chose d'autre décide du calendrier. La question ouvre trois hypothèses concrètes (budget, agenda, circuit de validation) et la réponse te dit laquelle : « c'est le nouveau DG qui arrive » ne se traite pas comme « je pars en congés ». Ensuite seulement, tu poses une étape datée qui colle à la vraie raison.</div>
+    <p>A accepte le report sans en connaître la cause : le rappel de septembre tombera dans le vide si la cause était ailleurs. C force avec une pression artificielle : registre banni et contre-productif. D enterre le dossier sous une documentation générique : « pour y réfléchir » est la formule des appels qui ne reviennent jamais.</p>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Drill 07</span><span class="chip">Silence</span></div>
+  <p class="verbatim">Tu viens de demander : « Et si rien ne change d'ici un an ? » Le prospect se tait. Deux secondes. Trois. Quatre.</p>
+  <div class="opts">
+    <div class="opt"><span class="key">A</span><span class="txt">« Enfin bon, je ne veux pas dramatiser non plus, hein. »</span></div>
+    <div class="opt"><span class="key">B</span><span class="txt">« Par exemple : est-ce que ça retarde vos recrutements, vos lancements ? »</span></div>
+    <div class="opt"><span class="key">C</span><span class="txt">Tu ne dis rien. Tu attends.</span></div>
+    <div class="opt"><span class="key">D</span><span class="txt">« Vous savez, la plupart de nos clients étaient dans la même situation avant de se lancer. »</span></div>
+  </div>
+  <details><summary>Corrigé</summary><div class="corr">
+    <div class="good">C. Le silence après une question d'impact n'est pas un malaise, c'est le prospect en train de réfléchir vraiment, souvent pour la première fois de l'appel. Ce qui sort après quatre secondes de silence vaut dix réponses réflexes. Celui qui parle en premier donne l'information : que ce soit lui.</div>
+    <p>A sabote ta propre question en t'excusant de l'avoir posée. B remplit le silence en soufflant les réponses : tu obtiendras un « oui c'est ça » de confort au lieu de sa vraie réponse. D remplit le silence avec un pitch social proof : le moment de réflexion le plus précieux de l'appel vient d'être écrasé.</p>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Drill 08</span><span class="chip">Prix trop tôt</span></div>
+  <p class="verbatim">Troisième minute de l'appel : « Avant d'aller plus loin, ça coûte combien votre truc ? »</p>
+  <div class="opts">
+    <div class="opt"><span class="key">A</span><span class="txt">« Ça dépend de beaucoup de facteurs, on verra ça à la fin si vous le voulez bien. D'abord, parlez-moi de votre activité. »</span></div>
+    <div class="opt"><span class="key">B</span><span class="txt">« Je vous donne l'ordre de grandeur tout de suite : nos parcours individuels démarrent à 1 490 € et sont éligibles CPF. Pour vous dire lequel correspond, j'ai besoin de comprendre deux choses sur votre quotidien. Je peux ? »</span></div>
+    <div class="opt"><span class="key">C</span><span class="txt">« Nos parcours vont de 1 490 € à 3 140 €, et en entreprise c'est sur devis selon le nombre de participants, la durée, le niveau de personnalisation et les options d'accompagnement. Vous voulez que je vous détaille les formules ? »</span></div>
+    <div class="opt"><span class="key">D</span><span class="txt">« Bonne nouvelle : avec votre CPF, dans la plupart des cas il ne reste presque rien à votre charge. »</span></div>
+  </div>
+  <details><summary>Corrigé</summary><div class="corr">
+    <div class="good">B. La question du prix en minute trois est un test de transparence, pas une demande de grille tarifaire : on y répond honnêtement en une phrase (l'ordre de grandeur réel, « éligible CPF » sans répartition), puis on échange cette transparence contre le droit de creuser. Le prospect qui a obtenu son chiffre se laisse qualifier.</div>
+    <p>A esquive : il le sent, la confiance baisse, et la question reviendra en pire. C déroule tout le catalogue en minute trois : l'appel devient une comparaison de prix avant qu'aucune valeur n'existe. D viole une règle maison : aucune répartition de prise en charge ne s'invente, on écrit et on dit « éligible CPF », jamais « presque rien à votre charge ».</p>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Drill 09</span><span class="chip">Esquive documentaire</span></div>
+  <p class="verbatim">« Écoutez, envoyez-moi une plaquette et je regarde ça à tête reposée. »</p>
+  <div class="opts">
+    <div class="opt"><span class="key">A</span><span class="txt">« Avec plaisir. Pour vous envoyer quelque chose d'utile plutôt qu'une brochure générique : sur votre semaine, qu'est-ce qui vous prend le plus de temps aujourd'hui ? »</span></div>
+    <div class="opt"><span class="key">B</span><span class="txt">« Je peux, mais franchement une plaquette ne vous apprendra rien : le mieux c'est qu'on se prenne trente minutes en visioconférence. »</span></div>
+    <div class="opt"><span class="key">C</span><span class="txt">« C'est envoyé dans l'heure. Vous préférez la recevoir sur cette adresse ? »</span></div>
+    <div class="opt"><span class="key">D</span><span class="txt">« Bien sûr. Et pendant que je vous ai : vous connaissez déjà notre organisme ? On forme plus de mille personnes par an. »</span></div>
+  </div>
+  <details><summary>Corrigé</summary><div class="corr">
+    <div class="good">A. On accepte (refuser braque), mais on transforme l'envoi en levier de découverte : « pour vous envoyer quelque chose d'utile » justifie naturellement une ou deux questions de fond. Si le prospect répond, l'appel repart ; s'il ne répond pas, tu sais que c'était une esquive et tu poses une étape datée au lieu d'espérer.</div>
+    <p>B dévalorise ta propre documentation et force un rendez-vous sans avoir rien donné en échange. C obéit sans rien apprendre : la plaquette générique part vers un besoin inconnu, c'est le mail qu'on n'ouvre pas. D profite du temps restant pour parler de soi : l'inverse exact de la découverte.</p>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Drill 10</span><span class="chip">Le visionnaire</span></div>
+  <p class="verbatim">Cinq minutes que le prospect déroule sa vision : « l'IA va tout changer, j'ai lu que les agents autonomes vont remplacer les CRM, et à terme je pense qu'on n'aura plus besoin de… »</p>
+  <div class="opts">
+    <div class="opt"><span class="key">A</span><span class="txt">« Vous avez raison, et ça va même plus vite que ça : nous on voit déjà des entreprises qui... » et tu complètes sa vision avec la tienne.</span></div>
+    <div class="opt"><span class="key">B</span><span class="txt">« C'est passionnant. Et pour revenir à aujourd'hui : dans votre activité à vous, cette semaine, qu'est-ce que vous avez fait que vous rêveriez de ne plus jamais refaire ? »</span></div>
+    <div class="opt"><span class="key">C</span><span class="txt">« Attention quand même, les agents autonomes c'est beaucoup de battage médiatique : la réalité est plus nuancée. »</span></div>
+    <div class="opt"><span class="key">D</span><span class="txt">Tu le laisses dérouler : il est enthousiaste, c'est bon signe pour la vente.</span></div>
+  </div>
+  <details><summary>Corrigé</summary><div class="corr">
+    <div class="good">B. On honore la vision en une phrase puis on l'atterrit sur sa semaine réelle : « cette semaine », « que vous avez fait », « ne plus jamais refaire » forcent le passage du futur abstrait au présent concret. L'enthousiasme est un carburant, mais un programme se construit sur des tâches, pas sur des prophéties.</div>
+    <p>A surenchérit : vous passerez un excellent appel de vingt minutes sans un seul fait, et le programme qui suivra sera générique. C le contredit frontalement : tu gagnes le débat et tu perds l'appel. D confond enthousiasme et besoin : le visionnaire qui n'a pas atterri signe rarement, car rien de concret ne le rattache au parcours.</p>
+  </div></details>
+</section>
+
+<!-- ================= ATELIER B ================= -->
+<div class="gh">Atelier B · Transcripts arrêtés · 4 moments charnières</div>
+<p style="margin:0 0 14px">Un extrait d'appel qui s'arrête au moment critique. Avant d'ouvrir le corrigé : quelle est ta prochaine réplique, mot pour mot, et quel niveau de l'échelle vise-t-elle ?</p>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Transcript 01</span><span class="chip">DAF de PME</span><span class="chip f">Arrêt en N1</span></div>
+  <h2 class="pt">La clôture qui déborde</h2>
+  <div class="dial">
+    <div class="line p"><b>Prospect · DAF, PME de négoce, 85 personnes</b>Je veux que mes deux comptables passent moins de temps sur les clôtures mensuelles. C'est devenu infernal.</div>
+    <div class="line c"><b>Commercial</b>Infernal, c'est-à-dire ? Racontez-moi la dernière clôture.</div>
+    <div class="line p"><b>Prospect</b>Celle de juillet ? On a fini le 12 au lieu du 8. Les filles passent leur temps à pointer des écarts entre la compta et les tableaux de suivi des commerciaux, à réclamer des justificatifs, à ressaisir des exports dans tous les sens.</div>
+    <div class="stop">L'appel s'arrête ici · ta prochaine réplique ?</div>
+  </div>
+  <details><summary>Corrigé</summary><div class="corr">
+    <h3>La question attendue · descendre en N2</h3>
+    <div class="good">« Sur ces quatre jours de retard : le pointage des écarts, les relances aux commerciaux, la ressaisie, ça pèse combien de jours chacune, à peu près ? Et c'est comme ça tous les mois ? »</div>
+    <p>La scène existe (N1 : deux personnes, trois activités identifiées, un retard daté), il manque le poids de chaque activité. La ventilation par tâche est décisive : si la ressaisie d'exports pèse six jours-personne par mois, le programme s'ancre là, et le chiffre portera le devis. Sans ventilation, « infernal » reste un adjectif.</p>
+    <h3>Ensuite</h3>
+    <p>N3 : « et pendant ces jours-là, qu'est-ce qui ne se fait pas ? » (la DAF de 85 personnes a toujours un chantier d'analyse qui attend). N4 : le déclencheur, car un DAF qui appelle en août sur un sujet de clôture a souvent un commissaire aux comptes, un banquier ou un dirigeant derrière : « qu'est-ce qui fait que le sujet sort maintenant ? »</p>
+    <h3>L'erreur classique ici</h3>
+    <div class="warn">Entendre « ressaisie d'exports » et dérouler la mécanique d'automatisation (l'IA lit un export, un script tourne seul). C'est la bonne mécanique, mais au mauvais moment : elle arrive après le chiffre, en reformulation, pas à la place du chiffre.</div>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Transcript 02</span><span class="chip">Réseau de salles de sport</span><span class="chip f">Arrêt entre N1 et la cause</span></div>
+  <h2 class="pt">Le chatbot demandé, le vrai problème caché</h2>
+  <div class="dial">
+    <div class="line p"><b>Prospect · fondateur, 12 salles de sport, 90 salariés</b>Ce que je veux, c'est un chatbot pour nos adhérents. Mes équipes d'accueil sont saturées.</div>
+    <div class="line c"><b>Commercial</b>Saturées par quoi, concrètement ? C'est quoi les questions qui reviennent ?</div>
+    <div class="line p"><b>Prospect</b>Toujours les mêmes ! Les horaires des cours, les changements de planning, et les résiliations. Je dirais que ça fait 80 % des appels et des messages. Mes équipes passent leurs journées à répéter.</div>
+    <div class="stop">L'appel s'arrête ici · ta prochaine réplique ?</div>
+  </div>
+  <details><summary>Corrigé</summary><div class="corr">
+    <h3>La question attendue · chercher la cause avant la solution</h3>
+    <div class="good">« Ces horaires et ces changements de planning : aujourd'hui, ils vivent où ? Un adhérent qui cherche le cours de jeudi soir, il est censé regarder quoi ? »</div>
+    <p>80 % des questions portent sur une information qui existe déjà quelque part. Si les adhérents ne la trouvent pas, le problème est peut-être l'endroit où elle vit (une application jamais à jour, un planning en photo sur un réseau social, trois sources contradictoires). Un chatbot posé sur une information introuvable ou fausse répondra faux : la cause d'abord, l'outil ensuite. C'est le même mouvement que « le vigneron veut un site, son problème est la liste clients ».</p>
+    <h3>Ensuite</h3>
+    <p>N2 : « saturées, ça veut dire quoi en volume ? Combien d'appels par jour et par salle ? » puis N3 : « et pendant ce temps, qu'est-ce que l'accueil ne fait pas ? » (la vente d'abonnements, précisément ce qui rapporte). N4 : 12 salles et 90 salariés, il y a un budget et sans doute une direction des opérations : « si on avance, ça se décide entre qui et qui ? » Le montage sera B2B : OPCO ou autofinancement, sans une mention de CPF.</p>
+    <h3>L'erreur classique ici</h3>
+    <div class="warn">Prendre la commande du chatbot au mot et qualifier l'outil (« vous voulez qu'il soit sur votre site ou sur votre application ? »). Tu documentes la solution du prospect au lieu de son problème : c'est lui qui a fait le diagnostic, et tu n'as rien vérifié. Les résiliations, elles, sont un flux à part : processus contractuel, pas information, à traiter séparément.</div>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Transcript 03</span><span class="chip">Responsable formation ETI</span><span class="chip f">Arrêt en N0 poli</span></div>
+  <h2 class="pt">Le benchmark froid</h2>
+  <div class="dial">
+    <div class="line p"><b>Prospect · responsable formation, ETI industrielle, 600 personnes</b>Bonjour. Dans le cadre de notre plan de développement des compétences, nous consultons plusieurs organismes sur le volet intelligence artificielle. Pouvez-vous me présenter votre offre et vos tarifs ?</div>
+    <div class="line c"><b>Commercial</b>Avec plaisir. Pour vous présenter ce qui est pertinent plutôt qu'un catalogue : c'est pour quelles équipes, à quelle échéance ?</div>
+    <div class="line p"><b>Prospect</b>Plutôt les fonctions support dans un premier temps. L'échéance, c'est notre plan 2027, donc décision d'ici novembre.</div>
+    <div class="stop">L'appel s'arrête ici · ta prochaine réplique ?</div>
+  </div>
+  <details><summary>Corrigé</summary><div class="corr">
+    <h3>La question attendue · remonter au déclencheur et au sponsor</h3>
+    <div class="good">« Très clair. Et qu'est-ce qui a mis l'IA au plan 2027 ? C'est une demande qui monte des équipes, ou une direction qui l'a décidé ? Il y a eu un événement particulier ? »</div>
+    <p>Un benchmark est un processus : quelqu'un l'a déclenché. Ce sponsor (un DG qui a vu un concurrent, un DAF qui veut de la productivité, un DSI qui cadre les usages sauvages) est la personne dont les critères décideront, et la responsable formation est le canal, pas la source. Tant que tu ne sais pas qui a mis le sujet au plan et pourquoi, tu réponds à un cahier des charges aveugle, au prix le plus bas.</p>
+    <h3>Ensuite</h3>
+    <p>Creuser le concret derrière « fonctions support » : « si on prend une personne type de ces équipes, sa semaine ressemble à quoi, et qu'est-ce qui déborde ? » (descendre le benchmark de N0 à N1). Puis le circuit : « comment se passe la décision de novembre : grille de critères, soutenances, qui est autour de la table ? » Et la règle maison en réponse d'appel d'offres : mettre en avant la plateforme e-learning incluse et le parcours sur mesure avec test de positionnement, la différence se fait sur la valeur incluse, pas sur le prix.</p>
+    <h3>L'erreur classique ici</h3>
+    <div class="warn">Répondre à la question posée (« voici notre offre et nos tarifs ») : tu deviens la troisième ligne d'un tableau comparatif Excel, choisie sur le prix. La politesse administrative du prospect n'est pas un refus de parler : c'est un script, et une bonne question de déclencheur en sort presque toujours.</div>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Transcript 04</span><span class="chip">Chef de projet innovation</span><span class="chip f">Arrêt en N3 euphorique</span></div>
+  <h2 class="pt">L'enthousiaste sans budget</h2>
+  <div class="dial">
+    <div class="line p"><b>Prospect · chef de projet innovation, groupe de services, 2 000 personnes</b>J'adore ce que vous faites. Franchement, votre approche par le coaching individuel, c'est exactement ce qu'il nous faut. J'ai déjà identifié trois équipes pilotes, je vois très bien le déploiement, on pourrait même imaginer un programme sur dix-huit mois...</div>
+    <div class="line c"><b>Commercial</b>Merci. Sur ces trois équipes : qu'est-ce qui vous fait dire que c'est là que ça pèse le plus ?</div>
+    <div class="line p"><b>Prospect</b>Le service client passe des heures à rédiger des réponses, les juristes croulent sous la relecture de contrats, et les achats refont les mêmes analyses fournisseurs en boucle. J'ai même chiffré : on parle de centaines d'heures par mois.</div>
+    <div class="stop">L'appel s'arrête ici · ta prochaine réplique ?</div>
+  </div>
+  <details><summary>Corrigé</summary><div class="corr">
+    <h3>La question attendue · vérifier le circuit N4 avant de rêver ensemble</h3>
+    <div class="good">« Vous avez déjà fait le travail de fond, c'est rare. Question directe : si on transforme ça en projet, ça se signe où ? C'est votre budget innovation, ou celui des trois directions concernées ? Et qui faut-il convaincre en premier ? »</div>
+    <p>Tout est là sauf l'essentiel : N1, N2 et même N3 sont documentés, mais un chef de projet innovation dans un groupe de 2 000 personnes est presque toujours prescripteur, pas signataire. Son enthousiasme est un actif (c'est ton champion interne), à la condition de le doter d'un circuit : sinon vous passerez six mois à vous réunir. La question du budget révèle aussi les frictions internes : si les trois directions doivent payer, chacune voudra son propre cadrage.</p>
+    <h3>Ensuite</h3>
+    <p>Équiper le champion : proposer de préparer avec lui ce dont il a besoin pour convaincre en interne (une démonstration sur un cas réel d'une des trois équipes, un argumentaire en coût évité). Poser une étape datée avec le décisionnaire dans la boucle, pas une nouvelle réunion entre vous deux. Dans un groupe à actionnariat exigeant, tout se formule en productivité et en coût évité, jamais en innovation pour l'innovation.</p>
+    <h3>L'erreur classique ici</h3>
+    <div class="warn">Confondre l'enthousiasme avec un dossier et dérouler le programme sur dix-huit mois avec lui : c'est l'appel le plus agréable du mois et il ne produit rien. Le signal d'alarme était dans sa première phrase : il parle déploiement avant d'avoir parlé décision.</div>
+  </div></details>
+</section>
+
+<!-- ================= ATELIER C ================= -->
+<div class="gh">Atelier C · Briefs pré-call · préparer comme un professionnel</div>
+<p style="margin:0 0 14px">Le niveau au-dessus du jeu de rôle : la préparation. Pour chaque cas, tu reçois ce qu'on aurait avant un vrai call : le profil public de la personne et deux lignes de contexte. Exercice, seul, 25 minutes par cas : produire le brief en quatre blocs (qui elle est · son métier concrètement · ses douleurs probables · le plan de questions par strates, avec le décisionnaire pressenti). Puis comparer au corrigé. Le brief se juge sur une chose : est-ce qu'il permet de poser en appel des questions qu'un concurrent ne saura pas poser ?</p>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Brief 01</span><span class="chip">Responsable ADV</span><span class="chip f">Source · configurateur, financement non renseigné</span></div>
+  <h2 class="pt">Responsable administration des ventes · groupe agroalimentaire régional</h2>
+  <p><strong style="color:var(--ink)">Le profil public :</strong> assistante commerciale 4 ans dans une coopérative, puis gestionnaire ADV 5 ans dans une PME de conserverie, puis responsable ADV depuis 2019 dans un groupe agroalimentaire régional (140 personnes, 3 sites, marques propres et marques distributeur pour la grande distribution). Encadre 6 personnes. Compétences affichées : « gestion des litiges », « EDI », « relation client grands comptes ». A rempli le configurateur en demandant « automatisation des tâches administratives », financement non renseigné.</p>
+  <p><strong style="color:var(--ink)">À produire avant d'ouvrir :</strong> les quatre blocs du brief.</p>
+  <details><summary>Corrigé · le brief complet</summary><div class="corr">
+    <h3>1 · Qui elle est, lecture de trajectoire</h3>
+    <p>Quinze ans dans la même filière, progression interne régulière : un profil de fond, pas une zappeuse. Elle connaît la mécanique commande-livraison-facturation mieux que quiconque dans le groupe, c'est son levier d'influence. Séniorité réelle : responsable de service, encadre 6 personnes, reporte vraisemblablement à une direction commerciale ou à la direction générale. <strong>Prescriptrice et utilisatrice, rarement signataire</strong> : le budget formation d'un groupe de 140 personnes passe par la direction et un OPCO de branche.</p>
+    <h3>2 · Son métier, concrètement</h3>
+    <ul>
+      <li><strong>Flux de commandes</strong> : EDI avec les centrales de la grande distribution pour les gros volumes, mais toujours un reliquat de commandes hors EDI (mail, téléphone, portails fournisseurs des enseignes) ressaisies à la main.</li>
+      <li><strong>Litiges et pénalités</strong> : la grande distribution facture des pénalités logistiques (retards, écarts de quantité, erreurs de palettisation). Les contester demande de reconstituer des dossiers preuve par preuve. C'est un centre de coût direct et un travail de bénédictin.</li>
+      <li><strong>Hotline interne</strong> : les commerciaux terrain l'appellent toute la journée (où en est la commande, le client a-t-il payé, peut-on livrer vendredi).</li>
+      <li><strong>Reporting</strong> : taux de service, litiges en cours, encours clients, préparé pour la direction et les négociations annuelles avec les enseignes.</li>
+    </ul>
+    <h3>3 · Douleurs probables, hiérarchisées</h3>
+    <ol>
+      <li>Les <strong>pénalités</strong> : chaque euro contesté avec succès est gagné net, mais les dossiers de contestation prennent des heures et beaucoup partent au panier faute de temps. Douleur chiffrable en euros, la plus vendeuse du dossier.</li>
+      <li>La <strong>ressaisie hors EDI</strong> : volume quotidien, erreurs qui deviennent des litiges.</li>
+      <li>Le <strong>hotline effect</strong> interne : son équipe interrompue en permanence pour des informations qui existent déjà.</li>
+      <li>Le reporting multi-sources avant les rendez-vous enseignes.</li>
+    </ol>
+    <h3>4 · Le plan de questions par strates</h3>
+    <p><strong>Cadrage</strong> : « votre équipe de six couvre les trois sites ? où passe la frontière entre l'ADV et les commerciaux ? » · <strong>Douleur</strong> : « racontez-moi le dernier dossier de pénalités que vous avez contesté : combien de temps, et combien vous avez récupéré ? », « sur une journée, combien de commandes arrivent encore hors EDI ? », « combien d'appels internes par jour pour des questions de suivi ? » · <strong>Systèmes</strong> : « votre ERP sort des exports propres ? qui les exploite ? » · <strong>Décision</strong> : « un projet de formation pour votre service, ça se décide comment chez vous : direction, OPCO ? le plan de formation se construit quand ? »</p>
+    <h3>Tactique</h3>
+    <div class="res">Parler son langage : taux de service, pénalités, litiges, EDI, jamais « l'IA transforme la supply chain ». L'argument qui portera : des dossiers de pénalités contestés en une heure au lieu d'une journée, donc des euros récupérés. Financement non renseigné : le programme reste neutre, et comme la douleur est un service entier, viser d'emblée la conversation entreprise (OPCO, direction dans la boucle) plutôt qu'un CPF individuel. Sortir de l'appel avec le nom de qui signe le plan de formation.</div>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Brief 02</span><span class="chip">Directrice de clientèle</span><span class="chip f">Source · demande entrante après un webinaire</span></div>
+  <h2 class="pt">Directrice de clientèle · agence de communication indépendante</h2>
+  <p><strong style="color:var(--ink)">Le profil public :</strong> chef de projet junior puis senior 6 ans dans deux agences parisiennes, directrice de clientèle depuis 2021 dans une agence indépendante de 28 personnes (identité de marque, campagnes, social media ; clients : mutuelles, immobilier, agroalimentaire). Gère trois comptes majeurs et participe au new business. L'agence est dirigée par ses deux associés fondateurs. Elle a écrit dans le formulaire : « les associés veulent qu'on se forme à l'IA, je suis chargée de regarder ».</p>
+  <p><strong style="color:var(--ink)">À produire avant d'ouvrir :</strong> les quatre blocs du brief.</p>
+  <details><summary>Corrigé · le brief complet</summary><div class="corr">
+    <h3>1 · Qui elle est, lecture de trajectoire</h3>
+    <p>Dix ans de conduite de comptes : elle vit entre les clients exigeants et les équipes créa débordées. « Je suis chargée de regarder » est la phrase clé du formulaire : <strong>mandatée par les décisionnaires, mais pas décisionnaire</strong>. Les deux associés fondateurs signent. Le déclencheur est déjà à moitié connu (les associés), reste à savoir ce qui les a fait bouger : un client qui a demandé « vous utilisez l'IA ? », un concurrent moins cher, une marge qui fond.</p>
+    <h3>2 · Son métier, concrètement</h3>
+    <ul>
+      <li><strong>Conduite de comptes</strong> : briefs clients, recommandations, allers-retours de validation, rétroplannings, comités.</li>
+      <li><strong>New business</strong> : réponses aux consultations, recommandations stratégiques non payées, soutenances.</li>
+      <li><strong>Rentabilité</strong> : dans une agence de 28 personnes, la marge se joue sur le temps passé par compte ; les réécritures et les allers-retours non facturés la dévorent. Elle voit ces chiffres, les associés les regardent chaque mois.</li>
+    </ul>
+    <h3>3 · Douleurs probables, hiérarchisées</h3>
+    <ol>
+      <li>Le <strong>new business non payé</strong> : des recommandations complètes produites gratuitement pour des compétitions, des semaines de travail à fonds perdus. Premier gisement : accélérer la production des recos.</li>
+      <li>Les <strong>comptes peu rentables</strong> : temps passé au-delà du budget vendu, réécritures multiples, briefs flous qui génèrent des allers-retours.</li>
+      <li>La production courante dévoreuse : déclinaisons de contenus, comptes rendus de réunions clients, veille concurrentielle par compte.</li>
+      <li>Attention : elle demandera peut-être de la <strong>génération créative</strong>. Piège classique : dans une agence, la créa est identitaire et syndicalement sensible ; la douleur achetable est la rentabilité et l'administratif des comptes, pas le remplacement de la création.</li>
+    </ol>
+    <h3>4 · Le plan de questions par strates</h3>
+    <p><strong>Déclencheur d'abord</strong> (le formulaire l'impose) : « les associés veulent que l'agence se forme : qu'est-ce qui a déclenché ça, un client, un concurrent, la marge ? » · <strong>Douleur</strong> : « sur votre dernier gros compte, combien du temps passé était réellement facturé ? », « la dernière compétition new business : combien de jours-homme, gagnée ou perdue ? » · <strong>Équipe</strong> : « qui, dans les 28, perd le plus d'heures sur des tâches répétables ? » · <strong>Décision</strong> : « quand vous rendrez votre avis aux associés, ils décideront sur quels critères ? est-ce qu'on peut construire cette restitution ensemble ? »</p>
+    <h3>Tactique</h3>
+    <div class="res">Elle rendra un avis : ton vrai livrable d'appel est de l'équiper pour sa restitution aux associés (un cas concret chiffré sur SON compte le moins rentable vaut mieux qu'une plaquette). Parler « reco », « temps homme », « fee », « rétroplanning ». Le montage sera entreprise : OPCO ou autofinancement, paiement à la signature, et donc aucune mention de CPF ni de certification dans ce qu'on lui remet. Proposer d'emblée un second appel avec les deux associés : c'est le test de sérieux du dossier.</div>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Brief 03</span><span class="chip">Responsable QSE</span><span class="chip f">Source · appel entrant, recommandé par un client formé</span></div>
+  <h2 class="pt">Responsable qualité-sécurité-environnement · PME industrielle</h2>
+  <p><strong style="color:var(--ink)">Le profil public :</strong> technicien qualité 5 ans dans l'automobile, animateur qualité 4 ans en plasturgie, responsable QSE depuis 2020 dans une PME de mécanique de précision (95 personnes, 2 sites), certifiée ISO 9001 et en cours de certification ISO 14001. Seul à son poste, avec une alternante. Compétences affichées : « audits clients », « AMDEC », « veille réglementaire ». Il appelle : « un de vos anciens clients m'a dit que vous pourriez m'aider, je passe ma vie dans la documentation ».</p>
+  <p><strong style="color:var(--ink)">À produire avant d'ouvrir :</strong> les quatre blocs du brief.</p>
+  <details><summary>Corrigé · le brief complet</summary><div class="corr">
+    <h3>1 · Qui il est, lecture de trajectoire</h3>
+    <p>Quatorze ans de qualité industrielle, trois environnements normés : il connaît la mécanique documentaire par cœur et la subit. <strong>Seul à son poste avec une alternante</strong> : pas d'équipe sur qui déléguer, donc tout gain de temps est un gain personnel direct ; c'est le profil qui s'approprie le plus vite les outils. Dans une PME de 95 personnes, le décisionnaire est le dirigeant, et le QSE a de l'influence : c'est lui qui évite les non-conformités qui coûtent des clients. La recommandation entrante est un capital de confiance : l'appel démarre chaud.</p>
+    <h3>2 · Son métier, concrètement</h3>
+    <ul>
+      <li><strong>Système documentaire</strong> : procédures, instructions de poste, enregistrements, revues de direction ; tout doit être à jour, versionné, signé, retrouvable en audit.</li>
+      <li><strong>Audits</strong> : audits clients (l'automobile audite ses fournisseurs), audits de certification, audits internes ; chaque audit = des semaines de préparation documentaire.</li>
+      <li><strong>Non-conformités</strong> : rapports, analyses de cause (AMDEC, 5 pourquoi), plans d'action, réponses formelles aux clients.</li>
+      <li><strong>Veille réglementaire</strong> : normes, exigences clients, réglementation environnementale pour la 14001 en cours.</li>
+      <li>Le « hotline effect » version usine : les opérateurs et chefs d'atelier le sollicitent pour des questions dont la réponse est dans une procédure que personne n'ouvre.</li>
+    </ul>
+    <h3>3 · Douleurs probables, hiérarchisées</h3>
+    <ol>
+      <li>La <strong>double certification en cours</strong> : la 14001 s'ajoute à la 9001, seul avec une alternante ; c'est le déclencheur le plus probable de son appel. Rédaction du système documentaire environnemental = des semaines.</li>
+      <li>Les <strong>réponses aux non-conformités clients</strong> : chaque rapport 8D ou plan d'action est un document formel, long à rédiger, avec un client qui attend.</li>
+      <li>La <strong>préparation d'audits</strong> : retrouver, dépoussiérer et mettre en cohérence la documentation avant chaque passage.</li>
+      <li>Des procédures que personne ne lit : réécrire pour l'atelier des versions courtes et lisibles, encore du temps.</li>
+    </ol>
+    <h3>4 · Le plan de questions par strates</h3>
+    <p><strong>Déclencheur</strong> : « vous m'appelez maintenant : c'est la 14001 qui presse ? Elle doit être bouclée pour quand ? » · <strong>Douleur</strong> : « votre dernière non-conformité client : combien d'heures entre l'analyse et la réponse formelle ? », « la préparation de votre dernier audit client, combien de jours ? » · <strong>Instanciation</strong> : « prenez la procédure que vous avez écrite le plus récemment : partie de quoi, en combien de temps ? » · <strong>Confidentialité</strong> (l'industrie y est sensible) : plans, gammes et données clients ne sortent pas en clair, anonymisation avant traitement, et le document remis au dirigeant le précise. · <strong>Décision</strong> : « dans votre PME, une formation comme celle-là, c'est le dirigeant qui signe ? votre OPCO industrie prend en charge ce type de parcours ? »</p>
+    <h3>Tactique</h3>
+    <div class="res">Parler « non-conformité », « 8D », « revue de direction », « audit client », jamais « productivité documentaire ». L'argument décisif : la 14001 bouclée à temps sans recruter. Salarié seul à son poste : si c'est lui qui se forme via son CPF, M1 seul (pas d'activité en propre) et le parcours se présente comme une première partie ; si c'est l'entreprise qui paye, bascule OPCO et plus aucune mention de CPF ou de certification. La dernière session vise un livrable qu'il peut montrer en audit : son système documentaire environnemental réellement en service.</div>
+  </div></details>
+</section>
+
+<!-- ================= PROGRESSION ================= -->
+<div class="gh">Comment enchaîner les trois ateliers</div>
+<section class="card">
+  <ol>
+    <li><strong style="color:var(--ink)">Semaine 1 · le drill</strong> : les dix relances de l'atelier A à voix haute, en aléatoire, jusqu'à répondre en moins de deux secondes sans regarder les options. Le réflexe avant la réflexion.</li>
+    <li><strong style="color:var(--ink)">Semaine 2 · les transcripts</strong> : un par jour, réplique écrite mot pour mot avant d'ouvrir le corrigé. Se noter sur l'échelle : à quel niveau visait ma question, à quel niveau visait la question attendue.</li>
+    <li><strong style="color:var(--ink)">Semaine 3 · les briefs</strong> : un brief par jour en 25 minutes chrono, puis comparaison bloc par bloc. Le critère : mes questions de la strate « douleur » sont-elles posables par n'importe quel commercial, ou seulement par quelqu'un qui a compris ce métier ?</li>
+    <li><strong style="color:var(--ink)">Ensuite, sur les vrais appels</strong> : après chaque appel réel, remplir la grille sur 10 de cette page à partir du transcript. Un appel sous 6/10 se refait en jeu de rôle avec les <a href="profils.html" style="color:var(--violet)">quatorze profils</a>.</li>
+  </ol>
+</section>
+
+<footer>
+  Document interne d'entraînement · niveau 2. Cas reconstitués, décrits par métier, jamais par nom. Compagnon des <a href="profils.html">quatorze profils de jeu de rôle</a> et du <a href="index.html">quiz d'entraînement (425 questions)</a>. Règles de référence : dépôt SALES et bascule Mindness du 17/07/2026 · en B2B, OPCO et autofinancement ne mentionnent jamais le CPF ni une certification · aucune répartition de prise en charge ne s'invente.
+</footer>
+</div>
+</body>
+</html>
