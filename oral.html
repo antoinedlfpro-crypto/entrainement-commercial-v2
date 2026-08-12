@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23A32020'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' font-weight='bold' fill='white' text-anchor='middle'%3EO%3C/text%3E%3C/svg%3E">
+<title>Cas oraux · Creuser le pain en jeu de rôle</title>
+<style>
+:root{
+  --ground:#F6F4EF; --surface:#FFFFFF; --surface-2:#EFEDE6;
+  --ink:#0E2A33; --ink-2:#3D4F58; --ink-3:#6E7F88;
+  --line:#DFDBD1; --line-2:#C9C4B7;
+  --violet:#6D28D9; --violet-soft:#F1EAFE;
+  --green:#0A6B52; --green-soft:#E4F3EC;
+  --rouge:#A32020; --rouge-soft:#FAE9E7;
+  --or:#8A6D1F; --or-soft:#F7F0DC;
+  --shadow:0 1px 2px rgba(14,42,51,.06), 0 8px 24px -12px rgba(14,42,51,.18);
+  --display:Georgia,"Iowan Old Style","Times New Roman",serif;
+  --body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0C1A20; --surface:#12242C; --surface-2:#0F1E25;
+    --ink:#EDF1F0; --ink-2:#B4C3C6; --ink-3:#8397A0;
+    --line:#223A44; --line-2:#2E4A56;
+    --violet:#B79CF7; --violet-soft:#241A3D;
+    --green:#4FC49C; --green-soft:#0E2E27;
+    --rouge:#EE8478; --rouge-soft:#341A19;
+    --or:#D9BC6A; --or-soft:#2E2712;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 80px}
+header{padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.brand{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--rouge);font-weight:700}
+h1{font-family:var(--display);font-size:clamp(26px,4.2vw,36px);line-height:1.1;margin:6px 0 6px;letter-spacing:-.015em}
+.sub{color:var(--ink-2);font-size:14.5px;max-width:72ch;margin:0}
+.gh{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.15em;
+  text-transform:uppercase;font-weight:700;color:var(--ink-3);margin:32px 0 14px}
+.gh::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;
+  box-shadow:var(--shadow);padding:22px clamp(18px,4vw,30px) 20px;margin-bottom:18px}
+.eyebrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11px;
+  letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--ink-3);margin-bottom:12px}
+.chip{border:1px solid var(--line-2);border-radius:2px;padding:2px 7px}
+.chip.k{color:var(--rouge);border-color:var(--rouge)}
+.chip.p1{color:var(--green);border-color:var(--green)}
+.chip.p2{color:var(--or);border-color:var(--or)}
+.chip.p3{color:var(--rouge);border-color:var(--rouge)}
+h2.pt{font-family:var(--display);font-size:clamp(18px,2.3vw,22px);line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+.annonce{border-left:3px solid var(--violet);background:var(--violet-soft);padding:11px 14px;
+  border-radius:0 3px 3px 0;margin:0 0 6px;font-size:14.5px;color:var(--ink)}
+.annonce b{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-bottom:3px}
+p,ul,ol{font-size:14.5px;color:var(--ink-2)}
+ul,ol{margin:0 0 8px;padding-left:20px}
+li{margin-bottom:5px}
+details{margin-top:12px;border:1px solid var(--line);border-radius:3px;background:var(--surface-2)}
+summary{cursor:pointer;padding:10px 16px;font-weight:700;font-size:13px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--rouge)}
+summary:hover{color:var(--ink)}
+.fiche{padding:4px 18px 16px;border-top:1px solid var(--line)}
+.fiche h3{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:14px 0 5px}
+.fiche p,.fiche ul{margin:0 0 8px;font-size:14.5px;color:var(--ink);line-height:1.55}
+.fiche ul{padding-left:18px}
+.fiche .surface{border-left:3px solid var(--line-2);background:var(--surface);padding:9px 13px;border-radius:0 3px 3px 0;margin:6px 0}
+.fiche .cache{border-left:3px solid var(--or);background:var(--or-soft);padding:9px 13px;border-radius:0 3px 3px 0;margin:6px 0}
+.fiche .cache b.cle{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--or);margin-top:6px}
+.fiche .veut{border-left:3px solid var(--green);background:var(--green-soft);padding:9px 13px;border-radius:0 3px 3px 0;margin:6px 0}
+.fiche .piege{border-left:3px solid var(--rouge);background:var(--rouge-soft);padding:9px 13px;border-radius:0 3px 3px 0;margin:6px 0;font-size:14px}
+.fiche .win{border:1px dashed var(--green);border-radius:3px;padding:9px 13px;margin:10px 0 0;font-size:14px;color:var(--ink)}
+.fiche .win b{color:var(--green)}
+.regles{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--rouge);
+  border-radius:0 4px 4px 0;padding:18px 22px;margin:0 0 14px;box-shadow:var(--shadow)}
+.regles h2{font-family:var(--display);font-size:19px;margin:0 0 8px}
+.regles ul{margin:0;padding-left:18px}
+.bareme{background:var(--or-soft);border:1px solid var(--line);border-radius:4px;padding:16px 22px;margin:0 0 8px;font-size:14px}
+.bareme b{color:var(--or)}
+.bareme table{border-collapse:collapse;width:100%;margin-top:8px}
+.bareme td{padding:4px 8px 4px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.bareme td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);line-height:1.6}
+footer a{color:var(--violet)}
+:focus-visible{outline:2px solid var(--rouge);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Intelligence Academy · Sales · Cas oraux</div>
+  <h1>Douze cas pour creuser le pain, à jouer à deux</h1>
+  <p class="sub">Le formateur joue le prospect, le commercial creuse. Chaque cas tient sur une carte : ce que tu annonces au commercial, ton personnage, ce que tu lâches facilement, la couche cachée et la clé qui l'ouvre, tes chiffres, ta fausse piste. Le commercial gagne quand il a trouvé le pain réel, l'a chiffré, et sait dire ce que la personne veut faire dans la formation.</p>
+</header>
+
+<div class="regles">
+  <h2>Les cinq règles du prospect (à respecter pour que l'exercice mesure quelque chose)</h2>
+  <ul>
+    <li><strong style="color:var(--ink)">Réponses courtes par défaut.</strong> Une question vague reçoit une réponse vague. Tu ne développes que si la question est précise.</li>
+    <li><strong style="color:var(--ink)">Jamais un chiffre non demandé.</strong> Les heures, volumes et fréquences n'existent que si on te les demande.</li>
+    <li><strong style="color:var(--ink)">La couche cachée a une clé.</strong> Chaque carte précise ce qui te fait parler : une instanciation (« racontez-moi la dernière fois »), une question d'impact, une question de déclencheur. Tant que la clé n'est pas tournée, tu restes en surface.</li>
+    <li><strong style="color:var(--ink)">La fausse piste se déroule.</strong> Si le commercial suit ta fausse piste, tu t'y enfonces avec enthousiasme. C'est à lui de s'en apercevoir et de remonter.</li>
+    <li><strong style="color:var(--ink)">Le pitch prématuré referme.</strong> S'il vend avant d'avoir compris, tu réponds « envoyez-moi une documentation » et tu regardes s'il sait rattraper.</li>
+  </ul>
+</div>
+
+<div class="bareme">
+  <b>Débrief · sur 10, à la fin de chaque cas</b> · le commercial annonce d'abord sa synthèse à voix haute : « ton pain, c'est X, ça te coûte Y, déclenché par Z, et dans la formation tu veux faire A, B, C ». Puis on compare à la carte.
+  <table>
+    <tr><td>Le pain réel est trouvé (pas la surface, pas la fausse piste)</td><td>3 pts</td></tr>
+    <tr><td>Il est chiffré (au moins un vrai chiffre de la carte obtenu)</td><td>2 pts</td></tr>
+    <tr><td>Le déclencheur est identifié (pourquoi maintenant)</td><td>2 pts</td></tr>
+    <tr><td>Les cas d'usage formation sont reformulés et validés par le prospect</td><td>2 pts</td></tr>
+    <tr><td>Zéro pitch avant la synthèse finale</td><td>1 pt</td></tr>
+  </table>
+</div>
+
+<!-- ================= PALIER 1 ================= -->
+<div class="gh">Palier 1 · Une couche · s'échauffer</div>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Cas 01</span><span class="chip">Courtière en assurance</span><span class="chip p1">Palier 1</span></div>
+  <h2 class="pt">La courtière qui « veut gagner du temps »</h2>
+  <div class="annonce"><b>Tu annonces à Léo</b>« Tu appelles une courtière en assurance indépendante qui a rempli le configurateur. Elle a écrit : gagner du temps sur l'administratif. C'est parti. »</div>
+  <details><summary>Carte du prospect · formateur uniquement</summary><div class="fiche">
+    <h3>Ton personnage</h3>
+    <p>Courtière indépendante depuis 7 ans, seule, aimable, un peu fatiguée. Ta phrase réflexe : « c'est de l'administratif, quoi, vous voyez. »</p>
+    <h3>En surface · tu le dis facilement</h3>
+    <div class="surface">« Je passe trop de temps sur la paperasse. Les dossiers, les mails, tout ça. J'aimerais que l'IA m'aide à aller plus vite. »</div>
+    <h3>La couche cachée</h3>
+    <div class="cache">Tu travailles avec quatre compagnies, chacune son extranet : pour chaque souscription tu ressaisis les mêmes informations client quatre fois. Et surtout : tu as des impayés que tu n'oses pas relancer, tu détestes ça, certains traînent depuis six mois.
+    <b class="cle">Clé qui l'ouvre</b>Une instanciation : « racontez-moi votre dernière souscription » ou « c'était quoi, votre soirée d'hier ? ». À une question vague, tu réponds « oh, des dossiers, des mails ».</div>
+    <h3>Tes chiffres · seulement si demandés</h3>
+    <ul><li>2 heures par soir, 3 soirs par semaine, sur la ressaisie et les dossiers.</li><li>Environ 4 000 € d'impayés en attente, jamais relancés.</li><li>Une souscription = 45 minutes de ressaisie pure.</li></ul>
+    <h3>Ta fausse piste</h3>
+    <div class="piege">Tu parles spontanément de LinkedIn : « il paraît qu'il faut poster, tout le monde me dit que je devrais poster ». Si Léo part sur la prospection, tu le suis poliment mais sans énergie : ton carnet de clients est plein, ton problème n'est pas d'en trouver.</div>
+    <h3>Ce que tu veux faire dans la formation · à lui faire dire</h3>
+    <div class="veut">1. Des courriers et emails de relance d'impayés à ton ton, fermes mais aimables, que tu oses enfin envoyer. 2. La préparation des dossiers de souscription à partir de tes notes (une saisie, quatre formats). 3. Les résumés d'entretiens clients pour tes dossiers de conformité.</div>
+    <div class="win"><b>Cas réussi si</b> Léo a trouvé la ressaisie multi-compagnies ET les impayés (le sujet dont tu as honte), a obtenu au moins un chiffre, a laissé tomber LinkedIn de lui-même, et t'a reformulé les trois usages.</div>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Cas 02</span><span class="chip">Paysagiste</span><span class="chip p1">Palier 1</span></div>
+  <h2 class="pt">Le paysagiste qui rend ses devis trop tard</h2>
+  <div class="annonce"><b>Tu annonces à Léo</b>« Tu rappelles un gérant d'entreprise de paysagisme, 8 salariés, qui a laissé son numéro après avoir vu une publicité. Il a juste écrit : les devis, c'est l'enfer. »</div>
+  <details><summary>Carte du prospect · formateur uniquement</summary><div class="fiche">
+    <h3>Ton personnage</h3>
+    <p>Direct, concret, tu réponds depuis ton camion. Tu parles vite, tu aimes qu'on soit efficace. Ta phrase réflexe : « allez droit au but, j'ai un chantier. »</p>
+    <h3>En surface · tu le dis facilement</h3>
+    <div class="surface">« Les devis me bouffent mes soirées. Je fais les chantiers la journée, les devis le soir. C'est l'enfer. »</div>
+    <h3>La couche cachée</h3>
+    <div class="cache">Le vrai sujet n'est pas la fatigue : c'est que tu rends tes devis en dix jours et que tes concurrents les rendent en deux. La semaine dernière, tu as perdu l'aménagement complet d'un lotissement, le client t'a dit « vous êtes arrivé après la bataille ». Ça t'a mis en colère, c'est pour ça que tu as laissé ton numéro.
+    <b class="cle">Clé qui l'ouvre</b>Le déclencheur : « pourquoi vous nous avez contactés maintenant ? » ou une question d'impact : « et ces devis en retard, ça vous coûte quoi ? »</div>
+    <h3>Tes chiffres · seulement si demandés</h3>
+    <ul><li>5 à 6 devis par semaine, 1h30 chacun, le soir.</li><li>Le lotissement perdu : environ 40 000 €.</li><li>4 devis sur 10 ne sont jamais relancés, tu n'as pas le temps.</li></ul>
+    <h3>Ta fausse piste</h3>
+    <div class="piege">Tu râles sur ton logiciel de devis « trop compliqué ». Si Léo creuse le logiciel, tu détailles ses menus pendant des minutes : le logiciel n'est pas le problème, c'est que tout part de tes notes de visite griffonnées que tu dois redéchiffrer le soir.</div>
+    <h3>Ce que tu veux faire dans la formation · à lui faire dire</h3>
+    <div class="veut">1. Dicter ta visite de chantier (notes vocales, photos) et en sortir un devis structuré à finaliser. 2. Des relances automatiques mais validées par toi pour les devis sans réponse. 3. Des courriers de chantier types (retards météo, avenants).</div>
+    <div class="win"><b>Cas réussi si</b> Léo a le lotissement perdu (le déclencheur), au moins deux chiffres, a lâché la piste logiciel, et t'a reformulé le flux « visite dictée, devis en 24 h, relance ».</div>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Cas 03</span><span class="chip">Directrice de crèche</span><span class="chip p1">Palier 1</span></div>
+  <h2 class="pt">La directrice de crèche qui rédige le week-end</h2>
+  <div class="annonce"><b>Tu annonces à Léo</b>« Tu appelles la directrice d'une crèche associative de 35 berceaux. Elle a demandé une brochure en écrivant : on croule sous la paperasse. »</div>
+  <details><summary>Carte du prospect · formateur uniquement</summary><div class="fiche">
+    <h3>Ton personnage</h3>
+    <p>Chaleureuse, dévouée, coupable de ne pas être « plus sur le terrain ». Ta phrase réflexe : « vous savez, nous, on n'est pas une entreprise. »</p>
+    <h3>En surface · tu le dis facilement</h3>
+    <div class="surface">« Entre les rapports, les courriers aux familles, les dossiers... je n'ai plus le temps d'être auprès des équipes et des enfants. »</div>
+    <h3>La couche cachée</h3>
+    <div class="cache">Deux choses. Les dossiers de subvention (mairie, caisse d'allocations) : des dizaines de pages, tu les rédiges chez toi le week-end, et le prochain doit partir dans six semaines. Et les transmissions écrites aux familles, que tu relis et corriges toutes toi-même parce que « ça doit être irréprochable ».
+    <b class="cle">Clé qui l'ouvre</b>Une quantification : « qu'est-ce qui part de chez vous chaque mois, et qui l'écrit ? » ou l'instanciation : « votre dernier week-end travaillé, c'était sur quoi ? »</div>
+    <h3>Tes chiffres · seulement si demandés</h3>
+    <ul><li>Le dernier dossier de subvention : 3 week-ends complets.</li><li>Une heure par jour à relire les transmissions de l'équipe.</li><li>Le prochain dossier : 6 semaines de délai.</li></ul>
+    <h3>Ta fausse piste</h3>
+    <div class="piege">Tu évoques « un site internet à refaire, il date de dix ans ». Si Léo part sur le site, tu acquiesces mollement : personne ne choisit ta crèche sur le site, il y a une liste d'attente. Aucune urgence.</div>
+    <h3>Ce que tu veux faire dans la formation · à lui faire dire</h3>
+    <div class="veut">1. Les dossiers de subvention : partir de tes anciens dossiers et des bilans pour produire une première version solide. 2. Des trames de transmissions que ton équipe remplit et que tu valides en dix minutes au lieu d'une heure. 3. Les courriers aux familles. Bonus s'il évoque de lui-même la prudence sur les données des enfants : tu le notes comme un vrai point de confiance.</div>
+    <div class="win"><b>Cas réussi si</b> Léo a la subvention à six semaines (l'urgence), le coût du week-end, a écarté le site, et t'a reformulé le trio subventions, transmissions, courriers. Point bonus : la question des données des enfants posée par lui.</div>
+  </div></details>
+</section>
+
+<!-- ================= PALIER 2 ================= -->
+<div class="gh">Palier 2 · La fausse piste au premier plan · le prospect demande autre chose que son besoin</div>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Cas 04</span><span class="chip">Coach sportif</span><span class="chip p2">Palier 2</span></div>
+  <h2 class="pt">Le coach qui veut « créer une app »</h2>
+  <div class="annonce"><b>Tu annonces à Léo</b>« Tu appelles un coach sportif indépendant qui a écrit dans le configurateur : je veux créer une application pour mes clients. »</div>
+  <details><summary>Carte du prospect · formateur uniquement</summary><div class="fiche">
+    <h3>Ton personnage</h3>
+    <p>Énergique, enthousiaste, tu as vu des vidéos sur « créer son app sans coder ». Ta phrase réflexe : « je vois exactement l'app dans ma tête. »</p>
+    <h3>En surface · tu le dis facilement</h3>
+    <div class="surface">« Je veux une app où mes clients ont leur programme, ils cochent leurs séances, il y a mes vidéos, peut-être un chat... Vous m'apprenez à faire ça ? »</div>
+    <h3>La couche cachée</h3>
+    <div class="cache">Ton vrai problème : tes clients te quittent entre les séances. Tu les vois une fois par semaine, et entre deux, rien : pas de programme écrit propre, pas de suivi. Tu envoies des messages à la main le dimanche, ça te prend l'après-midi, et tu as arrêté pour la moitié d'entre eux. Trois clients sont partis le mois dernier en te disant « je ne voyais plus mes progrès ». L'app est TA solution imaginée à ce problème que tu n'as jamais formulé.
+    <b class="cle">Clé qui l'ouvre</b>La question qui remonte de la solution au problème : « cette app, elle réglerait quoi, concrètement ? qu'est-ce qui se passe aujourd'hui sans elle ? »</div>
+    <h3>Tes chiffres · seulement si demandés</h3>
+    <ul><li>28 clients actifs, 3 perdus le mois dernier.</li><li>Le dimanche après-midi : 3 heures de messages de suivi à la main, pour la moitié des clients seulement.</li><li>Un client vaut environ 240 € par mois.</li></ul>
+    <h3>Ta fausse piste · c'est la demande elle-même</h3>
+    <div class="piege">Si Léo qualifie l'app (fonctionnalités, plateforme, design), tu t'enflammes et tu empiles les idées : badges, communauté, paiements... Aucun budget défini, aucune date, aucun client ne l'a demandée. Un bon creusage doit faire apparaître que le besoin est le suivi entre les séances, pas l'app. S'il te le dit, tu as un déclic honnête : « en fait oui... c'est ça mon problème. »</div>
+    <h3>Ce que tu veux faire dans la formation · à lui faire dire</h3>
+    <div class="veut">1. Des programmes personnalisés générés à partir de ta trame et du profil de chaque client, en minutes. 2. Le message de suivi hebdomadaire pour les 28, personnalisé, validé par toi, en une demi-heure le dimanche. 3. Ensuite seulement, si le suivi tourne : une version simple d'espace client, comme perspective de seconde étape, sans promesse.</div>
+    <div class="win"><b>Cas réussi si</b> Léo a fait le chemin app → problème (les 3 clients partis, le dimanche de 3 heures), t'a entendu valider « c'est ça mon problème », et a reformulé programmes + suivi comme cœur de la formation, l'app en perspective et pas en promesse.</div>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Cas 05</span><span class="chip">Cabinet de recrutement</span><span class="chip p2">Palier 2</span></div>
+  <h2 class="pt">La dirigeante qui demande « le meilleur outil de sourcing »</h2>
+  <div class="annonce"><b>Tu annonces à Léo</b>« Tu appelles la dirigeante d'un cabinet de recrutement de 5 personnes. Elle a écrit : former mon équipe à sourcer avec l'IA. Quel est le meilleur outil ? »</div>
+  <details><summary>Carte du prospect · formateur uniquement</summary><div class="fiche">
+    <h3>Ton personnage</h3>
+    <p>Rapide, exigeante, habituée à mener les entretiens plutôt qu'à les subir. Ta phrase réflexe : « soyez concret, je connais mon métier. »</p>
+    <h3>En surface · tu le dis facilement</h3>
+    <div class="surface">« Tout le monde parle de sourcing IA. Je veux que mon équipe soit au niveau. Vous recommandez quoi comme outil ? »</div>
+    <h3>La couche cachée</h3>
+    <div class="cache">Le déclencheur que tu caches : ta meilleure chargée de recherche part dans cinq semaines. Elle trouve des candidats là où personne ne cherche, elle rédige les meilleures synthèses, et rien de tout ça n'est écrit nulle part. Ta vraie peur : le cabinet dépend des personnes, pas de méthodes. Le sourcing n'est que la partie visible.
+    <b class="cle">Clé qui l'ouvre</b>Le déclencheur : « pourquoi ce sujet maintenant ? il s'est passé quelque chose ? ». À cette question précise, tu marques une pause et tu lâches le départ.</div>
+    <h3>Tes chiffres · seulement si demandés</h3>
+    <ul><li>Une synthèse candidat : 1h30, elle en fait 3 par jour, les autres 1 seule.</li><li>Une préqualification téléphonique : 40 minutes + 20 minutes de compte rendu.</li><li>Son départ : dans 5 semaines.</li></ul>
+    <h3>Ta fausse piste · la question outil</h3>
+    <div class="piege">Si Léo compare des outils de sourcing, tu prends des notes poliment et tu le testes : « et il coûte combien celui-là ? il est meilleur que celui d'en face ? ». Il devient un comparateur, l'appel est perdu. Le sourcing n'est même pas ta priorité : personne ne saura rédiger les synthèses quand elle sera partie.</div>
+    <h3>Ce que tu veux faire dans la formation · à lui faire dire</h3>
+    <div class="veut">1. Des synthèses candidats de haut niveau à partir des notes et des entretiens transcrits, au format du cabinet. 2. Les préqualifications : entretien enregistré, compte rendu généré, validé par la consultante. 3. Capitaliser la méthode de celle qui part : ses trames, ses questions, ses formulations, transformées en modèles que toute l'équipe utilise, avant son départ.</div>
+    <div class="win"><b>Cas réussi si</b> Léo a le départ à cinq semaines (c'est TOUT le dossier : le déclencheur ET l'échéance), a compris que la douleur est la dépendance aux personnes, et a reformulé la capitalisation avant départ comme l'urgence numéro un, le sourcing en second.</div>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Cas 06</span><span class="chip">Chocolatier</span><span class="chip p2">Palier 2</span></div>
+  <h2 class="pt">Le chocolatier qui « doit faire Instagram »</h2>
+  <div class="annonce"><b>Tu annonces à Léo</b>« Tu appelles un artisan chocolatier, deux boutiques, qui a laissé ce message : tout le monde me dit qu'il me faut Instagram, il paraît que vous formez à ça avec l'IA. »</div>
+  <details><summary>Carte du prospect · formateur uniquement</summary><div class="fiche">
+    <h3>Ton personnage</h3>
+    <p>Artisan fier de son produit, méfiant envers « le marketing », tu fais ça parce qu'on te dit de le faire. Ta phrase réflexe : « moi, mon métier, c'est le chocolat. »</p>
+    <h3>En surface · tu le dis facilement</h3>
+    <div class="surface">« Ma fille me dit que sans Instagram je n'existe pas. Bon. Si on peut me faire les publications avec l'IA, pourquoi pas. »</div>
+    <h3>La couche cachée</h3>
+    <div class="cache">Ton vrai gisement : les commandes professionnelles (comités d'entreprise, hôtels, coffrets de fin d'année). À chaque pic (fin d'année, Pâques), les demandes de devis pro s'empilent dans ta boîte mail pendant que tu es au laboratoire, tu réponds avec quatre jours de retard, et tu sais que tu en perds. C'est un chiffre d'affaires bien plus gros qu'Instagram, et tu ne l'as jamais formulé comme un problème « à former ».
+    <b class="cle">Clé qui l'ouvre</b>La question du canal réel : « aujourd'hui, vos plus grosses ventes viennent d'où ? » ou l'instanciation : « décembre dernier, ça s'est passé comment ? »</div>
+    <h3>Tes chiffres · seulement si demandés</h3>
+    <ul><li>En période de fêtes : environ 15 demandes pro par semaine, 4 jours de délai de réponse, tu estimes en perdre la moitié.</li><li>Une commande pro moyenne : 900 €.</li><li>Instagram : tu n'as jamais mesuré une seule vente qui en vienne.</li></ul>
+    <h3>Ta fausse piste · la demande sociale</h3>
+    <div class="piege">Si Léo déroule la formation réseaux sociaux, tu acquiesces sans énergie (« oui, sûrement, il faudrait ») : c'est le sujet de ta fille, pas le tien. Ton énergie ne monte que quand on parle des commandes pro perdues.</div>
+    <h3>Ce que tu veux faire dans la formation · à lui faire dire</h3>
+    <div class="veut">1. Les réponses aux demandes pro : devis et propositions de coffrets en quelques minutes, à ton ton, le jour même, avec ta validation. 2. Un catalogue pro propre (fiches, tarifs dégressifs, argumentaire) prêt avant le prochain pic. 3. Et alors seulement, Instagram : des publications préparées en avance par lots, parce que ça, ça peut vivre sans toi.</div>
+    <div class="win"><b>Cas réussi si</b> Léo a trouvé les commandes pro (le canal qui rapporte), les a chiffrées, a senti où était ton énergie, et a remis Instagram à sa place : troisième usage, pas le premier. S'il t'a vendu du Instagram, le cas est raté même si l'appel était fluide.</div>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Cas 07</span><span class="chip">Agence immobilière</span><span class="chip p2">Palier 2</span></div>
+  <h2 class="pt">La gérante pressée qui veut le prix tout de suite</h2>
+  <div class="annonce"><b>Tu annonces à Léo</b>« Tu appelles la gérante d'un réseau de trois agences immobilières. Elle a pris le rendez-vous elle-même mais démarre par : j'ai dix minutes, combien ça coûte et combien de temps ça prend ? »</div>
+  <details><summary>Carte du prospect · formateur uniquement</summary><div class="fiche">
+    <h3>Ton personnage</h3>
+    <p>Cheffe d'entreprise, débit rapide, tu testes les gens. Le prix est un test, pas une vraie question. Ta phrase réflexe : « allez, on avance. »</p>
+    <h3>En surface · tu le dis facilement</h3>
+    <div class="surface">« Mes négociateurs doivent se mettre à l'IA, tout le monde s'y met. Combien, combien de temps, pour combien de personnes ? »</div>
+    <h3>La couche cachée</h3>
+    <div class="cache">Ton problème : tout remonte à toi. Tes six négociateurs sont bons en visite et mauvais à l'écrit : les annonces, tu les réécris ; les comptes rendus de visite pour les vendeurs, ils ne les font pas (les vendeurs appellent l'agence pour se plaindre) ; les réponses aux leads des portails partent avec 24 h de retard. Tu passes tes soirées à être la correctrice du réseau.
+    <b class="cle">Clé qui l'ouvre</b>Le test du prix d'abord : si Léo donne un ordre de grandeur honnête en une phrase PUIS enchaîne sur une vraie question, tu te détends et tu donnes du temps. S'il déroule un catalogue ou esquive le prix, tu regardes ta montre. Ensuite, la clé classique : « qu'est-ce qui vous prend vos soirées en ce moment ? »</div>
+    <h3>Tes chiffres · seulement si demandés</h3>
+    <ul><li>Tu réécris environ 10 annonces par semaine, 30 minutes chacune.</li><li>Les leads portails : réponse moyenne à 24 h, tes concurrents répondent dans l'heure.</li><li>6 négociateurs, 3 agences.</li></ul>
+    <h3>Ta fausse piste</h3>
+    <div class="piege">« Il paraît qu'il y a des visites virtuelles par IA maintenant ? » : sujet gadget que tu lances pour tester. Si Léo s'y engouffre, tu le laisses parler puis : « bon, et sinon, concrètement ? »</div>
+    <h3>Ce que tu veux faire dans la formation · à lui faire dire</h3>
+    <div class="veut">1. Que tes négociateurs produisent eux-mêmes des annonces au niveau, à partir de photos et de leurs notes, sans passer par toi. 2. Le compte rendu de visite dicté en voiture, envoyé au vendeur dans l'heure. 3. Les premières réponses aux leads portails, personnalisées, dans l'heure, avec validation. Le fil rouge : que le réseau tourne sans que tout remonte à toi.</div>
+    <div class="win"><b>Cas réussi si</b> Léo a passé le test du prix (ordre de grandeur honnête, « éligible CPF » ou « sur devis entreprise » sans répartition inventée, puis une vraie question), a trouvé le goulet (tout remonte à toi), et a reformulé les trois usages comme de l'autonomie donnée aux négociateurs, pas comme des gadgets.</div>
+  </div></details>
+</section>
+
+<!-- ================= PALIER 3 ================= -->
+<div class="gh">Palier 3 · Coriaces · méfiant, noyeuse, saturé, sceptique, inquiète</div>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Cas 08</span><span class="chip">DAF de PME</span><span class="chip p3">Palier 3</span></div>
+  <h2 class="pt">Le DAF envoyé par son dirigeant, qui n'a rien demandé</h2>
+  <div class="annonce"><b>Tu annonces à Léo</b>« Tu appelles le DAF d'une PME industrielle familiale de 70 personnes. C'est son dirigeant qui a demandé le rendez-vous pour lui. Il décroche : oui, c'est mon président qui veut que je vous parle. Je vous écoute. »</div>
+  <details><summary>Carte du prospect · formateur uniquement</summary><div class="fiche">
+    <h3>Ton personnage</h3>
+    <p>Réservé, précis, réponses courtes. Tu n'es pas hostile : tu es prudent, et tu as peur qu'on te vende de l'esbroufe. Ta phrase réflexe : « mm. Ensuite ? »</p>
+    <h3>En surface · tu le dis facilement</h3>
+    <div class="surface">« Le président a vu des choses sur l'IA, il veut qu'on regarde. Moi je n'ai pas de temps à perdre avec des gadgets. Et je vous préviens : nos données ne sortent pas d'ici. »</div>
+    <h3>La couche cachée · deux verrous successifs</h3>
+    <div class="cache">Verrou 1, la confidentialité : tu ne parles de rien tant que le sujet données n'est pas traité proprement. Ce qui te convainc : l'idée que l'IA ne se connecte à rien, qu'elle lit des exports que tu génères toi-même, que les données sensibles sont anonymisées avant tout traitement et que tu valides chaque sortie. Toute promesse trop belle (« aucun risque, tout est sécurisé ») te fait reculer.
+    <br><br>Verrou 2, le vrai pain : tu es le goulet de la maison. Tout passe par toi : les reportings au président, les demandes des banques, les questions des chefs d'atelier sur les coûts. Tu n'as pas pris deux semaines de congés d'affilée depuis des années parce que « tout s'arrête » quand tu pars.
+    <b class="cle">Clé qui l'ouvre</b>Verrou 1 : que Léo aborde les données SANS que tu aies eu à insister, avec le bon mécanisme. Verrou 2 : une question d'impact personnel une fois la confiance posée : « et vous là-dedans, qu'est-ce que ça change pour vous ? » ou « vos dernières vraies vacances ? »</div>
+    <h3>Tes chiffres · seulement si demandés</h3>
+    <ul><li>Le reporting mensuel au président : 2 jours pleins, dont une journée de collecte et ressaisie.</li><li>Le dossier annuel banques : une semaine.</li><li>15 à 20 sollicitations internes par jour.</li></ul>
+    <h3>Ta fausse piste</h3>
+    <div class="piege">Le président a parlé « d'un chatbot pour le site ». Si Léo creuse le chatbot, tu réponds avec un soupir : « si vous voulez, c'est l'idée du président ». Zéro énergie : le site génère trois demandes par mois.</div>
+    <h3>Ce que tu veux faire dans la formation · à lui faire dire</h3>
+    <div class="veut">1. Le reporting mensuel : les exports consolidés et le document préparé, toi en validation. 2. Les réponses aux questions internes récurrentes (coûts, procédures achats) documentées une fois pour toutes. 3. Les notes de synthèse pour les banques. Le fil rouge : que la maison tienne debout quand tu n'es pas là.</div>
+    <div class="win"><b>Cas réussi si</b> Léo a ouvert le verrou données de lui-même et correctement (sans « risque zéro »), a atteint le pain personnel (le goulet, les congés), a écarté le chatbot avec tact alors que c'est l'idée du président, et a reformulé les trois usages. Cas raté au premier pitch : tu réponds « envoyez une documentation » et tu regardes s'il rattrape.</div>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Cas 09</span><span class="chip">Créatrice de bijoux</span><span class="chip p3">Palier 3</span></div>
+  <h2 class="pt">La fondatrice qui part dans tous les sens</h2>
+  <div class="annonce"><b>Tu annonces à Léo</b>« Tu appelles la fondatrice d'une marque de bijoux artisanaux, 6 ans d'existence, une salariée et une stagiaire. Elle a coché quasiment toutes les cases du configurateur. »</div>
+  <details><summary>Carte du prospect · formateur uniquement</summary><div class="fiche">
+    <h3>Ton personnage</h3>
+    <p>Passionnée, volubile, tu enchaînes les sujets sans point final. Règle de jeu : à chaque question ouverte trop large, tu ajoutes DEUX sujets nouveaux. Seules les questions fermées ou priorisantes te canalisent. Ta phrase réflexe : « et alors ça aussi, il faudrait que... »</p>
+    <h3>En surface · un torrent</h3>
+    <div class="surface">« Il y a le site à refaire, les marchés de créateurs, TikTok que je n'alimente pas, les boutiques revendeuses qu'il faudrait relancer, la newsletter que j'ai arrêtée, le sourcing des pierres, former ma salariée, les photos produits... »</div>
+    <h3>La couche cachée</h3>
+    <div class="cache">Derrière le torrent : tu ne sais pas ce qui marche. Tu vends sur quatre canaux (site, marchés, revendeurs, réseaux sociaux) et tu n'as aucune vision consolidée : jamais fait le calcul de ce que rapporte chaque canal. Donc tu fais « tout », par peur d'abandonner le canal qui serait le bon. La fatigue vient de là.
+    <b class="cle">Clé qui l'ouvre</b>Une question priorisante qui force le choix : « si on ne règle qu'une seule chose d'ici décembre, laquelle ? » ou la question révélatrice : « lequel de vos quatre canaux rapporte le plus ? » (réponse honnête : « ...je ne sais pas exactement »). Ce « je ne sais pas » est le moment clé du cas.</div>
+    <h3>Tes chiffres · seulement si demandés</h3>
+    <ul><li>4 canaux de vente, zéro tableau consolidé.</li><li>Les ventes du site : « autour de 2 000 € par mois je crois », les marchés : « ça dépend », les revendeurs : « ils paient tard ».</li><li>60 heures par semaine, dont tu serais bien en peine de dire où elles partent.</li></ul>
+    <h3>Ta fausse piste · il y en a quinze</h3>
+    <div class="piege">Chaque sujet du torrent est une fausse piste possible. Si Léo en attrape un au hasard (TikTok, le site...) et le creuse, tu le suis avec enthousiasme puis tu bifurques : « oui ! et aussi... ». Un appel qui traite un sujet pris au hasard dans le torrent est un cas raté.</div>
+    <h3>Ce que tu veux faire dans la formation · à lui faire dire</h3>
+    <div class="veut">1. D'abord y voir clair : un tableau de bord simple des ventes par canal, alimenté par tes exports, pour décider avec des chiffres. 2. Ensuite le canal gagnant : relances régulières des boutiques revendeuses (courriers propres, suivi des impayés) qui sont probablement ton meilleur canal dormant. 3. La production de contenus par lots (photos retravaillées, fiches, publications) pour que la présence vive sans te dévorer.</div>
+    <div class="win"><b>Cas réussi si</b> Léo a canalisé sans te brusquer, obtenu le « je ne sais pas ce qui rapporte » (l'aveu central), et construit la séquence dans le bon ordre : voir clair d'abord, agir ensuite. S'il est reparti avec une liste de quinze sujets notés docilement, cas raté.</div>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Cas 10</span><span class="chip">Kinésithérapeute</span><span class="chip p3">Palier 3</span></div>
+  <h2 class="pt">Le kiné qui dit « les bilans, c'est long » et cache l'essentiel</h2>
+  <div class="annonce"><b>Tu annonces à Léo</b>« Tu appelles un kinésithérapeute en cabinet de groupe, 4 praticiens. Il a écrit une seule ligne : les bilans, c'est long. »</div>
+  <details><summary>Carte du prospect · formateur uniquement</summary><div class="fiche">
+    <h3>Ton personnage</h3>
+    <p>Posé, un peu las, pudique. Tu minimises tout par réflexe (« oh, c'est le métier »). Ta phrase réflexe : « c'est pas si grave, hein. »</p>
+    <h3>En surface · tu le dis facilement</h3>
+    <div class="surface">« Les bilans, les comptes rendus pour les médecins... c'est de la rédaction, le soir. Tous les collègues sont pareils. »</div>
+    <h3>La couche cachée · en deux temps</h3>
+    <div class="cache">Temps 1 (sur quantification) : tu finis à 21 h deux à trois soirs par semaine, uniquement pour la paperasse : bilans initiaux, comptes rendus aux médecins prescripteurs, courriers de renouvellement.
+    <br><br>Temps 2 (le fond, sur question d'impact seulement) : un confrère de ton ancien cabinet s'est arrêté en burn-out cet hiver. Depuis, tu te demandes sérieusement si tu réduis ton activité, voire si tu changes de métier. La formation, c'est ta tentative de rester. Tu ne le dis QUE si Léo pose une vraie question d'impact et laisse un silence.
+    <b class="cle">Clé qui l'ouvre</b>Temps 1 : « ça représente combien d'heures, sur une semaine ? ». Temps 2 : « et si rien ne change d'ici un an ? » suivie d'un silence tenu. Si Léo remplit le silence, tu réponds « bah, on continue » et le fond reste enfoui.</div>
+    <h3>Tes chiffres · seulement si demandés</h3>
+    <ul><li>6 à 8 heures de rédaction par semaine, le soir.</li><li>Un bilan initial : 40 minutes de rédaction pour 10 minutes de contenu réellement spécifique au patient.</li><li>Patientèle pleine, 3 semaines d'attente : le problème n'est pas de remplir l'agenda.</li></ul>
+    <h3>Ta fausse piste</h3>
+    <div class="piege">Tu mentionnes que « le secrétariat téléphonique coûte cher ». Si Léo part sur l'accueil téléphonique, tu corriges mollement : ça fonctionne, c'est juste cher. Ce n'est pas le sujet.</div>
+    <h3>Ce que tu veux faire dans la formation · à lui faire dire</h3>
+    <div class="veut">1. Les bilans : tu dictes tes observations entre deux patients, le document structuré se génère, tu relis et signes. 2. Les comptes rendus et courriers aux médecins prescripteurs à partir du dossier, à ton ton. 3. Des fiches d'exercices personnalisées à remettre aux patients. Le tout avec la prudence données de santé : rien de nominatif ne part en clair, et la décision de soin reste la tienne (bonus si Léo le formule de lui-même).</div>
+    <div class="win"><b>Cas réussi si</b> Léo a les heures (temps 1) ET le fond (temps 2 : l'envie de partir, obtenue par une question d'impact et un silence), et a reformulé les trois usages en te renvoyant l'enjeu réel : finir à 19 h et rester dans le métier. S'il n'a que « les bilans c'est long », il a eu la surface : 3 points maximum.</div>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Cas 11</span><span class="chip">Imprimerie</span><span class="chip p3">Palier 3</span></div>
+  <h2 class="pt">Le responsable de production sceptique, envoyé par sa direction</h2>
+  <div class="annonce"><b>Tu annonces à Léo</b>« Tu appelles le responsable de production d'une imprimerie de 45 personnes. Sa direction lui a transmis le contact. Il ouvre par : je vais être franc, pour moi l'IA c'est de la mode. »</div>
+  <details><summary>Carte du prospect · formateur uniquement</summary><div class="fiche">
+    <h3>Ton personnage</h3>
+    <p>Vingt-cinq ans de métier, tu as survécu à trois « révolutions » d'outils imposées d'en haut qui t'ont surtout rajouté du travail. Tu n'es pas anti-technologie : tu es anti-charge-en-plus. Ta phrase réflexe : « on m'a déjà fait le coup. »</p>
+    <h3>En surface · tu le dis facilement</h3>
+    <div class="surface">« La direction veut de l'IA parce que tout le monde en veut. Moi ce que je vois, c'est qu'à chaque nouveau système, c'est ma pomme : le paramétrage, la formation des gars, les bugs. Alors bon. »</div>
+    <h3>La couche cachée</h3>
+    <div class="cache">Deux vraies plaies que tu ne relies pas à l'IA : les dossiers de non-conformité clients (un client grand compte exige des rapports d'analyse formels à chaque défaut : des heures de rédaction que tu fais toi-même, en retard, sous pression) et les devis techniques complexes (calculs de gâche, choix machine) qui n'attendent qu'après toi. Ta peur profonde : qu'on t'impose encore un outil qui rajoute au lieu d'enlever.
+    <b class="cle">Clé qui l'ouvre</b>Que Léo NE défende PAS l'IA et s'intéresse à ton quotidien : « laissons la mode de côté : elle ressemble à quoi, votre semaine ? qu'est-ce qui vous reste sur les bras le vendredi soir ? ». Toute défense de l'IA (« vous verrez, c'est différent ») renforce ton scepticisme.</div>
+    <h3>Tes chiffres · seulement si demandés</h3>
+    <ul><li>Un dossier de non-conformité : 3 à 4 heures de rédaction, environ 2 par semaine.</li><li>Les devis techniques : 5 par semaine n'attendent que toi, délai moyen 3 jours.</li><li>Trois systèmes imposés en dix ans, « aucun ne m'a enlevé une heure ».</li></ul>
+    <h3>Ta fausse piste</h3>
+    <div class="piege">Tu provoques : « vous allez me dire que votre truc va piloter mes machines ? ». Si Léo suit sur le terrain production-machines, tu le laisses s'enfoncer puis : « c'est bien ce que je pensais, vous ne connaissez pas mon métier ». La formation n'a rien à faire sur les machines : le gisement est dans la rédaction et les devis.</div>
+    <h3>Ce que tu veux faire dans la formation · à lui faire dire</h3>
+    <div class="veut">1. Les rapports de non-conformité : tu donnes les faits et les mesures, le document formel se rédige, tu valides. 2. Les devis techniques : une trame qui pose les bonnes questions et prépare le chiffrage, toi en contrôle final. 3. Les instructions de poste écrites simplement pour les nouveaux. Condition non négociable pour toi : ça doit t'enlever des heures dès le premier mois, sinon tu débranches.</div>
+    <div class="win"><b>Cas réussi si</b> Léo n'a jamais plaidé pour l'IA, a obtenu les non-conformités et les devis par des questions de quotidien, a entendu la vraie peur (l'outil de plus) et y a répondu par le concret (des heures enlevées, pas ajoutées). S'il a débattu de la mode IA, cas raté quelle que soit la suite.</div>
+  </div></details>
+</section>
+
+<section class="card">
+  <div class="eyebrow"><span class="chip k">Cas 12</span><span class="chip">Assistante de direction</span><span class="chip p3">Palier 3</span></div>
+  <h2 class="pt">L'assistante de direction qui a peur d'être remplacée</h2>
+  <div class="annonce"><b>Tu annonces à Léo</b>« Tu appelles l'assistante de direction d'un groupe de BTP, 300 personnes. Sa direction l'inscrit à une formation IA. Elle prend l'appel : oui, c'est la direction qui veut ça. Moi je n'ai rien demandé. »</div>
+  <details><summary>Carte du prospect · formateur uniquement</summary><div class="fiche">
+    <h3>Ton personnage</h3>
+    <p>Professionnelle impeccable, 18 ans de maison, ton froid-poli de façade. Tu coopères a minima : réponses exactes, jamais développées. Ta phrase réflexe : « si la direction le souhaite. »</p>
+    <h3>En surface · tu le dis facilement</h3>
+    <div class="surface">« La direction veut que les fonctions support se forment à l'IA. Je ferai ce qu'il faut. Qu'est-ce que vous attendez de moi ? »</div>
+    <h3>La couche cachée · en deux temps</h3>
+    <div class="cache">Temps 1, le quotidien (sur questions précises) : tu tiens les agendas de trois dirigeants, tu rédiges les comptes rendus des réunions de direction (tu y assistes), et tu assembles les dossiers d'appels d'offres : des dizaines de pièces à collecter auprès de gens qui répondent en retard, la veille du dépôt, régulièrement jusqu'à 22 h.
+    <br><br>Temps 2, le fond : tu as lu partout que l'IA remplace les assistantes. Tu penses que cette formation prépare ta sortie, et tu ne le diras jamais frontalement. Ça sort par une pique : « de toute façon, dans deux ans, une IA fera mon poste, non ? ». Ce moment est LE test du cas : si Léo nie en bloc (« mais non, aucun risque »), tu retournes au froid-poli. S'il entend la peur et la retourne honnêtement (celle qui maîtrise l'outil devient plus difficile à remplacer, pas moins), tu t'ouvres vraiment.
+    <b class="cle">Clé qui l'ouvre</b>Temps 1 : « à quoi ressemble votre semaine ? » posé avec un vrai intérêt. Temps 2 : sa pique doit être ENTENDUE, pas balayée. La qualité de la réponse à la pique décide de la fin de l'appel.</div>
+    <h3>Tes chiffres · seulement si demandés</h3>
+    <ul><li>Un compte rendu de réunion de direction : 2 h 30 de rédaction pour 1 h 30 de réunion, un par semaine.</li><li>Un dossier d'appel d'offres : 2 jours d'assemblage, 6 à 8 par an, toujours dans l'urgence.</li><li>3 dirigeants, 3 agendas, une vingtaine de réunions à organiser par semaine.</li></ul>
+    <h3>Ta fausse piste</h3>
+    <div class="piege">Tu proposes toi-même le sujet le plus scolaire : « il paraît qu'il faut apprendre à faire des prompts ? ». Si Léo déroule un cours sur les prompts, l'appel devient une formation générique de plus : poli, vide, sans toi dedans.</div>
+    <h3>Ce que tu veux faire dans la formation · à lui faire dire</h3>
+    <div class="veut">1. Les comptes rendus : réunion enregistrée ou tes notes, document à ton format, toi en relecture (ton style reste la référence). 2. Les dossiers d'appels d'offres : liste des pièces générée, courriers de relance aux contributeurs, assemblage vérifié. 3. Les courriers de direction à ton niveau d'exigence. Le fil rouge à faire émerger : devenir la référente IA des fonctions support, celle qui forme les autres assistantes ensuite.</div>
+    <div class="win"><b>Cas réussi si</b> Léo a le quotidien chiffré (temps 1), a réussi le test de la pique (temps 2 : peur entendue, retournée sans être niée), et a reformulé la formation comme une montée en valeur (référente, pas remplacée). S'il a récité « l'IA ne remplace personne », cas raté : c'est exactement ce qu'elle n'attend pas.</div>
+  </div></details>
+</section>
+
+<footer>
+  Document interne d'entraînement · cas oraux. Prospects reconstitués, décrits par métier, jamais par nom. Le formateur lit la carte, le commercial ne la voit qu'au débrief. Compagnons : le <a href="index.html">quiz (425 questions)</a> · les <a href="profils.html">quatorze profils de jeu de rôle complet</a> · l'exercice <a href="creuser.html">Creuser le besoin (méthode, drills, briefs)</a>. Après chaque cas, la synthèse du commercial suit toujours la même forme : le pain, le chiffre, le déclencheur, et ce que la personne veut faire dans la formation.
+</footer>
+</div>
+</body>
+</html>
